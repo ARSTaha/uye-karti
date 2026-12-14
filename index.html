@@ -1036,7 +1036,7 @@
             <button id="copy-email-btn" type="button"
                     class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border font-mono text-sm transition-all hover:border-ember-500 active:scale-[0.99] cursor-pointer"
                     style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-              <span class="truncate">taha@rota.community</span>
+              <span class="truncate">muhammettahaarslan@gmail.com</span>
               <span class="inline-flex items-center gap-1.5 text-xs font-semibold flex-shrink-0" style="color: var(--accent);">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -1775,16 +1775,16 @@
         }, 2600);
       }
 
-      document.getElementById("copy-email-btn").addEventListener("click", () => {
+     document.getElementById("copy-email-btn").addEventListener("click", () => {
         const tempInput = document.createElement("input");
-        tempInput.value = "taha@rota.community";
+        tempInput.value = "muhammettahaarslan@gmail.com";
         document.body.appendChild(tempInput);
         tempInput.select();
         try {
           document.execCommand("copy");
-          showToast("E-posta adresi kopyalandı: taha@rota.community");
+          showToast("E-posta adresi kopyalandı: muhammettahaarslan@gmail.com");
         } catch (err) {
-          showToast("E-posta: taha@rota.community");
+          showToast("E-posta: muhammettahaarslan@gmail.com");
         }
         document.body.removeChild(tempInput);
       });

@@ -6,7 +6,7 @@
   <title>Taha | ROTA — Teknoloji & Siber Güvenlik</title>
   <meta name="description" content="ROTA topluluğunda teknoloji, siber güvenlik, sistem analizi, oyun ve müzik üzerine üreten Taha'nın kişisel tanıtım sayfası." />
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -25,10 +25,10 @@
           },
           colors: {
             ember: {
-              400: '#F28241',
-              500: '#E86A24',
-              600: '#C2581A',
-              700: '#9A4312',
+              400: '#FB923C',
+              500: '#EA580C',
+              600: '#C2410C',
+              700: '#9A3412',
             },
           },
         },
@@ -38,57 +38,61 @@
 
   <style>
     /* ==========================================================================
-       1. TEMA DEĞİŞKENLERİ (OBSIDIAN & EMBER - DARK & LIGHT)
+       1. TASARIM SİSTEMİ & TEMA DEĞİŞKENLERİ
        ========================================================================== */
     :root,
     [data-theme="dark"] {
-      --bg-base: #090D16;
-      --bg-surface: rgba(17, 24, 39, 0.78);
-      --bg-surface-solid: #111827;
-      --bg-surface-hover: rgba(24, 34, 54, 0.9);
-      --bg-nav: rgba(9, 13, 22, 0.78);
-      --border-hairline: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(232, 106, 36, 0.42);
+      --bg-base: #06080F;
+      --bg-elevated: #0C101B;
+      --bg-surface: rgba(15, 20, 32, 0.72);
+      --bg-surface-solid: #0F1420;
+      --bg-nav: rgba(6, 8, 15, 0.76);
+      --border-hairline: rgba(148, 163, 184, 0.12);
+      --border-hover: rgba(251, 146, 60, 0.35);
+      --border-specular: rgba(255, 255, 255, 0.06);
       --text-primary: #F8FAFC;
       --text-secondary: #94A3B8;
       --text-muted: #64748B;
-      --accent: #E86A24;
-      --accent-deep: #C2581A;
-      --accent-soft: rgba(232, 106, 36, 0.14);
-      --accent-glow: rgba(232, 106, 36, 0.25);
-      --dot-color: rgba(148, 163, 184, 0.14);
-      --spotlight-color: rgba(232, 106, 36, 0.13);
-      --card-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.55);
+      --accent: #F97316;
+      --accent-strong: #EA580C;
+      --accent-soft: rgba(249, 115, 22, 0.11);
+      --accent-glow: rgba(249, 115, 22, 0.24);
+      --grid-line: rgba(148, 163, 184, 0.05);
+      --spotlight: rgba(249, 115, 22, 0.11);
+      --card-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.75);
       --terminal-bg: #070A12;
-      --input-bg: rgba(15, 23, 42, 0.85);
+      --input-bg: rgba(9, 13, 23, 0.85);
+      --kbd-bg: rgba(30, 41, 59, 0.8);
     }
 
     [data-theme="light"] {
       --bg-base: #F8FAFC;
-      --bg-surface: rgba(255, 255, 255, 0.92);
+      --bg-elevated: #FFFFFF;
+      --bg-surface: rgba(255, 255, 255, 0.88);
       --bg-surface-solid: #FFFFFF;
-      --bg-surface-hover: #FFFFFF;
-      --bg-nav: rgba(248, 250, 252, 0.84);
-      --border-hairline: #E2E8F0;
-      --border-strong: rgba(194, 88, 26, 0.45);
-      --text-primary: #0F172A;
+      --bg-nav: rgba(248, 250, 252, 0.82);
+      --border-hairline: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(234, 88, 12, 0.4);
+      --border-specular: rgba(255, 255, 255, 0.9);
+      --text-primary: #0B1120;
       --text-secondary: #475569;
       --text-muted: #64748B;
-      --accent: #C2581A;
-      --accent-deep: #9A4312;
-      --accent-soft: rgba(194, 88, 26, 0.1);
-      --accent-glow: rgba(194, 88, 26, 0.18);
-      --dot-color: rgba(15, 23, 42, 0.08);
-      --spotlight-color: rgba(194, 88, 26, 0.08);
-      --card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-      --terminal-bg: #0D1321;
+      --accent: #EA580C;
+      --accent-strong: #C2410C;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+      --accent-glow: rgba(234, 88, 12, 0.16);
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --spotlight: rgba(234, 88, 12, 0.06);
+      --card-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+      --terminal-bg: #0B101B;
       --input-bg: #F1F5F9;
+      --kbd-bg: #E2E8F0;
     }
 
     /* ==========================================================================
-       2. TEMEL YAPI VE NOKTA MATRİSİ ARKA PLAN
+       2. TEMEL YAPI & MİMARİ ARKA PLAN
        ========================================================================== */
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -96,65 +100,86 @@
       background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
       overflow-x: hidden;
       min-height: 100vh;
       position: relative;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
 
-    /* Subtle interactive dot-matrix background */
-    .bg-dot-matrix {
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* İnce mühendislik ızgarası + radyal maskeleme */
+    .bg-architect-grid {
       position: fixed;
       inset: 0;
-      z-index: -2;
-      background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
-      background-size: 26px 26px;
+      z-index: -3;
       pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 50%, transparent 100%);
     }
 
-    /* Ambient top-right & bottom-left ember glow */
+    /* Ortam ışık katmanı */
     .bg-ambient-glow {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(620px circle at 85% 12%, var(--accent-soft), transparent 60%),
-        radial-gradient(520px circle at 12% 85%, rgba(16, 185, 129, 0.06), transparent 60%);
+        radial-gradient(700px circle at 82% -5%, var(--accent-soft), transparent 60%),
+        radial-gradient(560px circle at 10% 85%, rgba(16, 185, 129, 0.05), transparent 60%);
+    }
+
+    /* Sayfa üstü ince ilerleme çubuğu */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #EA580C, #FB923C, #FBBF24);
+      transition: width 0.08s linear;
     }
 
     /* ==========================================================================
-       3. GLASSMORPHISM KARTLAR VE SPOTLIGHT HOVER EFEKTİ
+       3. KARTLAR, CAM YÜZEYLER & ETKİLEŞİMLER
        ========================================================================== */
     .glass-nav {
       background-color: var(--bg-nav);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border-bottom: 1px solid var(--border-hairline);
     }
 
-    .bento-card {
+    .surface-card {
       position: relative;
       background-color: var(--bg-surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-hairline);
-      box-shadow: var(--card-shadow);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow: var(--card-shadow), inset 0 1px 0 0 var(--border-specular);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.25s ease,
                   background-color 0.3s ease,
-                  box-shadow 0.25s ease;
+                  box-shadow 0.28s ease;
       overflow: hidden;
     }
 
-    .bento-card::before {
+    .surface-card::before {
       content: "";
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        var(--spotlight-color),
-        transparent 65%
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight),
+        transparent 62%
       );
       opacity: 0;
       transition: opacity 0.3s ease;
@@ -162,54 +187,74 @@
       z-index: 0;
     }
 
-    .bento-card:hover::before {
+    .surface-card:hover::before {
       opacity: 1;
     }
 
-    .bento-card:hover {
-      border-color: var(--border-strong);
+    .surface-card:hover {
+      border-color: var(--border-hover);
       transform: translateY(-2px);
     }
 
-    .bento-card > * {
+    .surface-card > * {
       position: relative;
       z-index: 1;
     }
 
+    /* Navigasyon aktif link vurgusu */
+    .nav-link {
+      position: relative;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+      background-color: var(--accent-soft);
+    }
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    /* Form alanları */
+    .theme-input {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .chip-active {
+      background-color: var(--accent) !important;
+      color: #FFFFFF !important;
+      border-color: var(--accent) !important;
+    }
+
     /* ==========================================================================
-       4. ÖZEL ANİMASYONLAR (RADAR, EQUALIZER, SCROLL REVEAL, YAZI İMLECİ)
+       4. ANİMASYONLAR
        ========================================================================== */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
 
-    @keyframes spinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    .radar-ring-outer {
-      animation: spinSlow 24s linear infinite;
-    }
-
-    .radar-ring-inner {
-      animation: spinReverse 16s linear infinite;
-    }
+    .radar-outer { animation: spinSlow 28s linear infinite; }
+    .radar-inner { animation: spinReverse 18s linear infinite; }
 
     @keyframes eqBar {
       0%, 100% { height: 22%; }
       50% { height: 100%; }
     }
-
     .eq-bar {
       width: 3px;
       border-radius: 999px;
       background-color: var(--accent);
-      height: 25%;
+      height: 24%;
       transition: height 0.2s ease;
     }
-
     .eq-playing .eq-bar:nth-child(1) { animation: eqBar 0.75s ease-in-out infinite 0.05s; }
     .eq-playing .eq-bar:nth-child(2) { animation: eqBar 0.55s ease-in-out infinite 0.2s; }
     .eq-playing .eq-bar:nth-child(3) { animation: eqBar 0.85s ease-in-out infinite 0.1s; }
@@ -219,119 +264,107 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
     }
-
     .typing-caret {
       display: inline-block;
       width: 2px;
-      height: 1.1em;
+      height: 1.05em;
       background-color: var(--accent);
       vertical-align: middle;
       margin-left: 3px;
       animation: blinkCaret 0.9s step-end infinite;
     }
 
-    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(18px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Custom Scrollbar for Terminal */
-    .terminal-scroll::-webkit-scrollbar {
-      width: 6px;
+    @media (prefers-reduced-motion: reduce) {
+      .radar-outer, .radar-inner, .eq-playing .eq-bar, .typing-caret { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
-    .terminal-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
+
+    /* Terminal Scrollbar */
+    .terminal-scroll::-webkit-scrollbar { width: 6px; }
+    .terminal-scroll::-webkit-scrollbar-track { background: transparent; }
     .terminal-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.25);
+      background: rgba(148, 163, 184, 0.22);
       border-radius: 999px;
-    }
-
-    /* Chip active state */
-    .chip-active {
-      background-color: var(--accent) !important;
-      color: #FFFFFF !important;
-      border-color: var(--accent) !important;
-    }
-
-    /* Form & Input styling */
-    .theme-input {
-      background-color: var(--input-bg);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-primary);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .theme-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-ember-500/30 selection:text-ember-400">
+<body class="antialiased selection:bg-ember-500/25 selection:text-ember-400">
+  <!-- Sayfa İlerleme Çubuğu -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Arka Plan Katmanları -->
-  <div class="bg-dot-matrix" aria-hidden="true"></div>
+  <div class="bg-architect-grid" aria-hidden="true"></div>
   <div class="bg-ambient-glow" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       1. STICKY GLASSMORPHIC NAVİGASYON BARI
+       1. ÜST NAVİGASYON BARI
        ======================================================================== -->
-  <header class="glass-nav sticky top-0 z-50 transition-colors duration-300">
+  <header class="glass-nav sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Sol: ROTA Rozeti + / TAHA + Aktif Durum -->
+      <!-- Marka Kimliği -->
       <a href="#hakkimda" class="flex items-center gap-2.5 group focus:outline-none">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-mono font-bold tracking-wider transition-all"
-              style="background-color: var(--accent-soft); color: var(--accent); border-color: var(--border-strong);">
-          <!-- Geometrik Pusula / Kalkan SVG -->
+              style="background-color: var(--accent-soft); color: var(--accent); border-color: var(--border-hover);">
           <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="12 2 19 6 19 13 12 22 5 13 5 6 12 2"></polygon>
             <circle cx="12" cy="11" r="2.2"></circle>
           </svg>
           ROTA
         </span>
-        <span class="font-mono text-sm font-semibold tracking-tight" style="color: var(--text-primary);">/ TAHA</span>
-        <span class="hidden sm:inline-flex items-center gap-1.5 ml-1 px-2 py-0.5 rounded-full text-[11px] font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-500">
-          <span class="relative flex h-2 w-2">
+        <span class="font-mono text-sm font-semibold tracking-tight">TAHA</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 ml-1 px-2 py-0.5 rounded-full text-[11px] font-mono border border-emerald-500/25 bg-emerald-500/10 text-emerald-500">
+          <span class="relative flex h-1.5 w-1.5">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
           </span>
-          Aktif
+          Çevrimiçi
         </span>
       </a>
 
-      <!-- Orta: Masaüstü Navigasyon Linkleri -->
-      <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Ana menü">
-        <a href="#hakkimda" class="nav-link px-3 py-1.5 rounded-lg transition-colors hover:text-ember-500" style="color: var(--text-secondary);">Hakkımda</a>
-        <a href="#ilgi-alanlari" class="nav-link px-3 py-1.5 rounded-lg transition-colors hover:text-ember-500" style="color: var(--text-secondary);">İlgi Alanları</a>
-        <a href="#terminal" class="nav-link px-3 py-1.5 rounded-lg transition-colors hover:text-ember-500" style="color: var(--text-secondary);">Terminal</a>
-        <a href="#guvenlik-lab" class="nav-link px-3 py-1.5 rounded-lg transition-colors hover:text-ember-500" style="color: var(--text-secondary);">Güvenlik Lab</a>
-        <a href="#yol-haritasi" class="nav-link px-3 py-1.5 rounded-lg transition-colors hover:text-ember-500" style="color: var(--text-secondary);">Yol Haritası</a>
-        <a href="#iletisim" class="nav-link px-3 py-1.5 rounded-lg transition-colors hover:text-ember-500" style="color: var(--text-secondary);">İletişim</a>
+      <!-- Masaüstü Linkler -->
+      <nav class="hidden lg:flex items-center gap-1 text-[13px] font-medium" aria-label="Ana menü">
+        <a href="#hakkimda" class="nav-link active px-3 py-1.5 rounded-lg">Hakkımda</a>
+        <a href="#ilgi-alanlari" class="nav-link px-3 py-1.5 rounded-lg">Uzmanlık</a>
+        <a href="#terminal" class="nav-link px-3 py-1.5 rounded-lg">Terminal</a>
+        <a href="#guvenlik-lab" class="nav-link px-3 py-1.5 rounded-lg">Güvenlik Lab</a>
+        <a href="#yol-haritasi" class="nav-link px-3 py-1.5 rounded-lg">Yol Haritası</a>
+        <a href="#iletisim" class="nav-link px-3 py-1.5 rounded-lg">İletişim</a>
       </nav>
 
-      <!-- Sağ: Tema Değiştirici + Mobil Menü Butonu -->
+      <!-- Aksiyonlar: Komut Paleti + Tema + Mobil Menü -->
       <div class="flex items-center gap-2">
+        <button id="cmd-palette-trigger" type="button" aria-label="Komut paletini aç"
+                class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all hover:border-ember-500 cursor-pointer"
+                style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-secondary);">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Hızlı Erişim</span>
+          <kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: var(--kbd-bg); color: var(--text-primary);">Ctrl K</kbd>
+        </button>
+
         <button id="theme-toggle" type="button" aria-label="Temayı değiştir"
-                class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all active:scale-95 cursor-pointer"
+                class="inline-flex items-center justify-center w-9 h-9 rounded-xl border transition-all hover:border-ember-500 active:scale-95 cursor-pointer"
                 style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
-          <span id="theme-icon" class="flex items-center justify-center">
-            <!-- JS tarafından güncellenir -->
-          </span>
-          <span id="theme-label" class="hidden sm:inline">Açık Tema</span>
+          <span id="theme-icon"></span>
         </button>
 
         <button id="mobile-menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false"
-                class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-colors"
+                class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border transition-colors cursor-pointer"
                 style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
-          <svg id="hamburger-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="17" x2="20" y2="17"></line>
@@ -340,167 +373,169 @@
       </div>
     </div>
 
-    <!-- Mobil Açılır Menü -->
-    <div id="mobile-menu" class="hidden md:hidden border-t px-4 py-3 space-y-1"
+    <!-- Mobil Menü -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t px-4 py-3 space-y-1"
          style="background-color: var(--bg-surface-solid); border-color: var(--border-hairline);">
-      <a href="#hakkimda" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-primary);">Hakkımda</a>
-      <a href="#ilgi-alanlari" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-primary);">İlgi Alanları</a>
-      <a href="#terminal" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-primary);">Terminal</a>
-      <a href="#guvenlik-lab" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-primary);">Güvenlik Lab</a>
-      <a href="#yol-haritasi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-primary);">Yol Haritası</a>
-      <a href="#iletisim" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium" style="color: var(--text-primary);">İletişim</a>
+      <a href="#hakkimda" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Hakkımda</a>
+      <a href="#ilgi-alanlari" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Uzmanlık</a>
+      <a href="#terminal" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Terminal</a>
+      <a href="#guvenlik-lab" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Güvenlik Lab</a>
+      <a href="#yol-haritasi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Yol Haritası</a>
+      <a href="#iletisim" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">İletişim</a>
     </div>
   </header>
 
   <!-- ========================================================================
-       ANA İÇERİK ALANI
+       ANA İÇERİK
        ======================================================================== -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20 sm:space-y-24">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-24 sm:space-y-28">
 
     <!-- ======================================================================
-         2. HERO BÖLÜMÜ (ASİMETRİK 2 SÜTUNLU MODERN YERLEŞİM)
+         2. HERO BÖLÜMÜ
          ====================================================================== -->
-    <section id="hakkimda" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-2">
-      <!-- Sol Sütun: Tanıtım ve CTA -->
-      <div class="lg:col-span-7 space-y-6 reveal">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono font-semibold tracking-wide"
-             style="background-color: var(--accent-soft); border-color: var(--border-strong); color: var(--accent);">
+    <section id="hakkimda" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-2 scroll-mt-24">
+      <!-- Sol: Ana Başlık & Değer Önerisi -->
+      <div class="lg:col-span-7 space-y-7 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-mono font-semibold tracking-wider uppercase"
+             style="background-color: var(--accent-soft); border-color: var(--border-hover); color: var(--accent);">
           <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-          ROTA TOPLULUĞU • TEKNOLOJİ & SİBER GÜVENLİK
+          ROTA Topluluğu • Sistem & Siber Güvenlik
         </div>
 
-        <div class="space-y-3">
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+        <div class="space-y-4">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.06]">
             Merhaba, ben
-            <span class="bg-gradient-to-r from-ember-400 via-ember-500 to-amber-500 bg-clip-text text-transparent">Taha.</span>
+            <span class="bg-gradient-to-r from-ember-400 via-ember-500 to-amber-400 bg-clip-text text-transparent">Taha.</span>
           </h1>
 
-          <!-- Animasyonlu Monospace Alt Başlık -->
-          <div class="font-mono text-sm sm:text-base min-h-[28px] flex items-center" style="color: var(--accent);">
-            <span class="opacity-60 mr-2">&gt;_</span>
+          <div class="font-mono text-sm sm:text-base min-h-[26px] flex items-center" style="color: var(--accent);">
+            <span class="opacity-50 mr-2 select-none">$</span>
             <span id="typing-text"></span>
             <span class="typing-caret" aria-hidden="true"></span>
           </div>
         </div>
 
-        <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
-          ROTA topluluğunda teknolojiyi keşfetmeyi, sistemlerin perde arkasındaki mimarisini çözmeyi ve güvenli, sürdürülebilir dijital projeler üretmeyi seven bir teknoloji meraklısıyım.
+        <p class="text-base sm:text-[17px] leading-relaxed max-w-xl" style="color: var(--text-secondary);">
+          ROTA topluluğunda sistemlerin perde arkasındaki mimarisini analiz eden, ağ güvenliği ve dijital savunma üzerine pratikler geliştiren bir teknoloji üreticisiyim.
         </p>
 
-        <!-- Aksiyon Butonları -->
-        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+        <!-- CTA Butonları -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
           <button id="cta-terminal" type="button"
-                  class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm text-white transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer"
-                  style="background: linear-gradient(135deg, #E86A24, #C2581A); box-shadow: 0 10px 25px -6px var(--accent-glow);">
+                  class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-sm text-white transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer"
+                  style="background: linear-gradient(135deg, #F97316, #C2410C); box-shadow: 0 12px 28px -8px var(--accent-glow);">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="4 17 10 11 4 5"></polyline>
               <line x1="12" y1="19" x2="20" y2="19"></line>
             </svg>
-            Terminali Keşfet
+            Terminali Başlat
           </button>
 
           <a href="#guvenlik-lab"
-             class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all hover:border-ember-500 active:scale-[0.98]"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all hover:border-ember-500 active:scale-[0.98]"
              style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
             <svg class="w-4 h-4 text-ember-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             </svg>
-            Güvenlik Laboratuvarı
+            Güvenlik Lab
+          </a>
+
+          <a href="#iletisim"
+             class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:text-ember-500"
+             style="color: var(--text-secondary);">
+            İletişime Geç
+            <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <!-- Hızlı İstatistikler -->
-        <div class="grid grid-cols-3 gap-4 pt-4 border-t" style="border-color: var(--border-hairline);">
+        <!-- Özet Metrik Şeridi -->
+        <div class="grid grid-cols-3 gap-6 pt-6 border-t max-w-lg" style="border-color: var(--border-hairline);">
           <div>
-            <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">ROTA</div>
-            <div class="text-xs sm:text-sm" style="color: var(--text-muted);">Topluluk Üyesi</div>
+            <div class="font-display text-xl sm:text-2xl font-bold tracking-tight">ROTA</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-muted);">Topluluk Üyesi</div>
           </div>
           <div>
-            <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">3+</div>
-            <div class="text-xs sm:text-sm" style="color: var(--text-muted);">Ana Odak Alanı</div>
+            <div class="font-display text-xl sm:text-2xl font-bold tracking-tight tabular-nums">3+</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-muted);">Ana Odak Alanı</div>
           </div>
           <div>
-            <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">7/24</div>
-            <div class="text-xs sm:text-sm" style="color: var(--text-muted);">Öğrenme & Merak Modu</div>
+            <div class="font-display text-xl sm:text-2xl font-bold tracking-tight tabular-nums" id="live-clock">--:--</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-muted);">Yerel Saat (TR)</div>
           </div>
         </div>
       </div>
 
-      <!-- Sağ Sütun: Kimlik & Telemetri Kartı + Kodlama Modu Müzik Çalar -->
+      <!-- Sağ: Geliştirici Kimlik Kartı & Kodlama Modu Çaları -->
       <div class="lg:col-span-5 reveal">
-        <div class="bento-card rounded-3xl p-6 space-y-6">
-          <!-- Üst Kısım: Radar Halkalı Avatar & Durum -->
-          <div class="flex items-center gap-5">
-            <div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
-              <!-- Dış Radar Halkası -->
-              <svg class="radar-ring-outer absolute inset-0 w-full h-full" viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6" class="text-ember-500/40"></circle>
-                <circle cx="50" cy="4" r="2.5" class="fill-ember-500"></circle>
-              </svg>
-              <!-- İç Radar Halkası -->
-              <svg class="radar-ring-inner absolute inset-2 w-[80px] h-[80px]" viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="14 10" class="text-slate-400/30"></circle>
-              </svg>
-              <!-- Geometrik T Avatar -->
-              <div class="relative w-16 h-16 rounded-2xl flex items-center justify-center font-display text-2xl font-extrabold text-white shadow-lg"
-                   style="background: linear-gradient(135deg, #E86A24, #9A4312); box-shadow: 0 10px 24px -6px var(--accent-glow);">
-                T
+        <div class="surface-card rounded-3xl p-6 space-y-5">
+          <!-- Üst Kimlik Başlığı -->
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
+                <svg class="radar-outer absolute inset-0 w-full h-full" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 7" class="text-ember-500/45"></circle>
+                  <circle cx="50" cy="4" r="2.5" class="fill-ember-500"></circle>
+                </svg>
+                <svg class="radar-inner absolute inset-2 w-16 h-16" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="14 10" class="text-slate-400/25"></circle>
+                </svg>
+                <div class="relative w-12 h-12 rounded-2xl flex items-center justify-center font-display text-xl font-extrabold text-white"
+                     style="background: linear-gradient(135deg, #F97316, #9A3412); box-shadow: 0 10px 24px -6px var(--accent-glow);">
+                  T
+                </div>
               </div>
-            </div>
 
-            <div class="space-y-1.5 min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-display font-bold text-lg truncate">Taha</span>
-                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold uppercase tracking-wider"
-                      style="background-color: var(--accent-soft); color: var(--accent);">ROTA</span>
-              </div>
-              <p class="font-mono text-xs" style="color: var(--text-muted);">ID: #ROTA-SEC-01</p>
-              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-500">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                Yeni projelere açık
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-bold text-lg truncate">Taha</span>
+                  <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold uppercase tracking-wider"
+                        style="background-color: var(--accent-soft); color: var(--accent);">ROTA</span>
+                </div>
+                <p class="font-mono text-[11px]" style="color: var(--text-muted);">ID // ROTA-SEC-01</p>
+                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-500">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  İşbirliğine & CTF'lere açık
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Canlı Metadata Etiketleri -->
+          <!-- Sistem Telemetri Kutuları -->
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div class="p-3 rounded-xl border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-              <div class="font-mono text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">Topluluk</div>
-              <div class="font-semibold">ROTA Teknoloji</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">Odak</div>
+              <div class="font-semibold">Ağ & Web Güvenliği</div>
             </div>
             <div class="p-3 rounded-xl border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-              <div class="font-mono text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">Ana Odak</div>
-              <div class="font-semibold">Siber Güvenlik</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">Ortam</div>
+              <div class="font-semibold">Linux • Bash • Python</div>
             </div>
           </div>
 
-          <!-- Gömülü Etkileşimli "Kodlama Modu • Müzik Çalar" Mini-Widget -->
+          <!-- Kodlama Modu Müzik Çalar -->
           <div class="p-4 rounded-2xl border space-y-3.5" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-ember-500"></span>
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Kodlama Modu • Müzik Çalar</span>
-              </div>
-              <!-- Opsiyonel Web Audio Ambient Ses Anahtarı -->
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-widest flex items-center gap-2" style="color: var(--text-secondary);">
+                <span class="w-1.5 h-1.5 rounded-full bg-ember-500"></span>
+                Odak Modu • Ses
+              </span>
               <button id="ambient-audio-btn" type="button" title="Hafif ortam sesini aç/kapat"
-                      class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-mono transition-colors cursor-pointer"
+                      class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[10px] font-mono transition-colors cursor-pointer"
                       style="border-color: var(--border-hairline); color: var(--text-muted);">
-                <svg id="audio-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                  <line x1="23" y1="9" x2="17" y2="15"></line>
-                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                 </svg>
                 <span id="audio-status">Sessiz</span>
               </button>
             </div>
 
-            <!-- Aktif Parça Bilgisi + Equalizer -->
             <div class="flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <div id="track-title" class="font-semibold text-sm truncate">Midnight Terminal</div>
-                <div id="track-genre" class="font-mono text-xs truncate" style="color: var(--accent);">Synthwave • Odak</div>
+                <div id="track-genre" class="font-mono text-[11px] truncate" style="color: var(--accent);">Synthwave • Odak</div>
               </div>
-              <div id="eq-visualizer" class="flex items-end gap-1 h-5 flex-shrink-0" aria-hidden="true">
+              <div id="eq-visualizer" class="flex items-end gap-1 h-4 flex-shrink-0" aria-hidden="true">
                 <span class="eq-bar"></span>
                 <span class="eq-bar"></span>
                 <span class="eq-bar"></span>
@@ -508,18 +543,17 @@
               </div>
             </div>
 
-            <!-- İlerleme Çubuğu -->
+            <!-- Tıklanabilir İlerleme Çubuğu -->
             <div class="space-y-1.5">
-              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--border-hairline);">
-                <div id="track-progress" class="h-full rounded-full transition-all duration-300" style="width: 28%; background: linear-gradient(90deg, #E86A24, #F59E0B);"></div>
+              <div id="track-seek-bar" class="w-full h-1.5 rounded-full overflow-hidden cursor-pointer" style="background-color: var(--border-hairline);" title="İlerletmek için tıklayın">
+                <div id="track-progress" class="h-full rounded-full transition-all duration-200" style="width: 28%; background: linear-gradient(90deg, #EA580C, #FB923C);"></div>
               </div>
-              <div class="flex justify-between font-mono text-[10px]" style="color: var(--text-muted);">
+              <div class="flex justify-between font-mono text-[10px] tabular-nums" style="color: var(--text-muted);">
                 <span id="track-current-time">01:12</span>
                 <span id="track-duration">04:15</span>
               </div>
             </div>
 
-            <!-- Kontroller -->
             <div class="flex items-center justify-between pt-0.5">
               <div class="flex items-center gap-1.5">
                 <button id="prev-track" type="button" aria-label="Önceki parça"
@@ -538,7 +572,7 @@
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                 </button>
               </div>
-              <span class="font-mono text-[11px]" style="color: var(--text-muted);" id="track-index-label">1 / 3</span>
+              <span class="font-mono text-[11px] tabular-nums" style="color: var(--text-muted);" id="track-index-label">1 / 3</span>
             </div>
           </div>
         </div>
@@ -546,107 +580,105 @@
     </section>
 
     <!-- ======================================================================
-         3. ETKİLEŞİMLİ BENTO GRID — "İLGİ ALANLARIM & ODAK NOKTALARIM"
+         3. UZMANLIK & BENTO GRID
          ====================================================================== -->
-    <section id="ilgi-alanlari" class="space-y-8 reveal">
+    <section id="ilgi-alanlari" class="space-y-8 reveal scroll-mt-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="space-y-2">
           <span class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">01 // KEŞİF & YETKİNLİK</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">İlgi Alanlarım & Odak Noktalarım</h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em]">İlgi Alanlarım & Odak Noktalarım</h2>
         </div>
-        <p class="text-sm max-w-md" style="color: var(--text-secondary);">
-          Teknolojiye olan merakımı siber güvenlik disiplini, stratejik oyun yaklaşımı ve odak artırıcı ritimlerle besliyorum.
+        <p class="text-sm max-w-md leading-relaxed" style="color: var(--text-secondary);">
+          Siber güvenlik disiplinini analitik oyun stratejileri ve derin odak ritimleriyle dengeliyorum.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Kart 1: Siber Güvenlik (Öne Çıkan Geniş Kart) -->
-        <article class="bento-card lg:col-span-12 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Öne Çıkan Kart: Siber Güvenlik -->
+        <article class="surface-card lg:col-span-12 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-5">
             <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center border"
-                   style="background-color: var(--accent-soft); border-color: var(--border-strong); color: var(--accent);">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center border"
+                   style="background-color: var(--accent-soft); border-color: var(--border-hover); color: var(--accent);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                   <path d="M9 12l2 2 4-4"></path>
                 </svg>
               </div>
               <div>
                 <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);">Ana Uzmanlık Yönelimi</span>
-                <h3 class="font-display text-2xl font-bold">Siber Güvenlik</h3>
+                <h3 class="font-display text-2xl font-bold tracking-tight">Siber Güvenlik</h3>
               </div>
             </div>
 
             <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
-              Sistem açıklarını analiz etmek, ağ güvenliğini öğrenmek, protokol davranışlarını incelemek ve dijital savunma mekanizmalarını derinlemesine anlamak.
+              Sistem açıklarını analiz etmek, ağ trafiğini ve protokol davranışlarını incelemek, savunma mimarilerini uygulamalı senaryolarla pekiştirmek.
             </p>
 
-            <!-- Etkileşimli Konu Çipleri -->
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors hover:border-ember-500" style="background-color: var(--input-bg); border-color: var(--border-hairline);">Ağ Güvenliği</span>
-              <span class="px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors hover:border-ember-500" style="background-color: var(--input-bg); border-color: var(--border-hairline);">OWASP Top 10</span>
-              <span class="px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors hover:border-ember-500" style="background-color: var(--input-bg); border-color: var(--border-hairline);">Linux & Bash</span>
-              <span class="px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors hover:border-ember-500" style="background-color: var(--input-bg); border-color: var(--border-hairline);">CTF Pratikleri</span>
-              <span class="px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors hover:border-ember-500" style="background-color: var(--input-bg); border-color: var(--border-hairline);">Kriptografi</span>
-              <span class="px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors hover:border-ember-500" style="background-color: var(--input-bg); border-color: var(--border-hairline);">Paket Analizi</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-mono border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">Ağ Güvenliği</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-mono border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">OWASP Top 10</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-mono border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">Linux & Bash</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-mono border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">CTF Pratikleri</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-mono border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">Kriptografi</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-mono border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">Paket Analizi</span>
             </div>
           </div>
 
-          <!-- Sağ Taraf: Odak Seviyesi Çubukları -->
           <div class="lg:col-span-5 p-5 rounded-2xl border space-y-4" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-            <div class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Gelişim & Pratik Yoğunluğu</div>
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Pratik Yoğunluğu</div>
 
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs font-medium">
                 <span>Ağ & Protokol Analizi</span>
-                <span class="font-mono" style="color: var(--accent);">82%</span>
+                <span class="font-mono tabular-nums" style="color: var(--accent);">82%</span>
               </div>
-              <div class="h-2 rounded-full overflow-hidden" style="background-color: var(--border-hairline);">
-                <div class="h-full rounded-full" style="width: 82%; background: linear-gradient(90deg, #C2581A, #E86A24);"></div>
+              <div class="h-1.5 rounded-full overflow-hidden" style="background-color: var(--border-hairline);">
+                <div class="h-full rounded-full" style="width: 82%; background: linear-gradient(90deg, #C2410C, #F97316);"></div>
               </div>
             </div>
 
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs font-medium">
                 <span>Web Güvenliği Temelleri</span>
-                <span class="font-mono" style="color: var(--accent);">75%</span>
+                <span class="font-mono tabular-nums" style="color: var(--accent);">75%</span>
               </div>
-              <div class="h-2 rounded-full overflow-hidden" style="background-color: var(--border-hairline);">
-                <div class="h-full rounded-full" style="width: 75%; background: linear-gradient(90deg, #C2581A, #F59E0B);"></div>
+              <div class="h-1.5 rounded-full overflow-hidden" style="background-color: var(--border-hairline);">
+                <div class="h-full rounded-full" style="width: 75%; background: linear-gradient(90deg, #EA580C, #F59E0B);"></div>
               </div>
             </div>
 
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs font-medium">
                 <span>Linux Sistem Yönetimi</span>
-                <span class="font-mono" style="color: var(--accent);">86%</span>
+                <span class="font-mono tabular-nums text-emerald-500">86%</span>
               </div>
-              <div class="h-2 rounded-full overflow-hidden" style="background-color: var(--border-hairline);">
-                <div class="h-full rounded-full" style="width: 86%; background: linear-gradient(90deg, #10B981, #34D399);"></div>
+              <div class="h-1.5 rounded-full overflow-hidden" style="background-color: var(--border-hairline);">
+                <div class="h-full rounded-full" style="width: 86%; background: linear-gradient(90deg, #059669, #34D399);"></div>
               </div>
             </div>
           </div>
         </article>
 
         <!-- Kart 2: Oyun & Strateji -->
-        <article class="bento-card lg:col-span-6 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+        <article class="surface-card lg:col-span-6 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl flex items-center justify-center border"
-                   style="background-color: var(--accent-soft); border-color: var(--border-strong); color: var(--accent);">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center border"
+                   style="background-color: var(--accent-soft); border-color: var(--border-hover); color: var(--accent);">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="6" width="20" height="12" rx="4"></rect>
                   <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
                 </svg>
               </div>
               <div>
-                <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Analitik Düşünme</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Analitik Düşünme</span>
                 <h3 class="font-display text-xl font-bold">Oyun & Strateji</h3>
               </div>
             </div>
 
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Strateji kurmayı, hızlı karar almayı ve takım koordinasyonunu gerektiren rekabetçi oyunlar ile derin hikâyeli, sürükleyici dünyalara sahip yapımlar.
+              Hızlı karar alma, kaynak yönetimi ve takım koordinasyonu gerektiren rekabetçi yapımlar ile derin evrenli strateji oyunları.
             </p>
 
             <div class="flex flex-wrap gap-2">
@@ -656,29 +688,28 @@
             </div>
           </div>
 
-          <!-- 3'lü Mini İstatistik Dağılımı -->
           <div class="grid grid-cols-3 gap-2.5 pt-2">
             <div class="p-3 rounded-xl border text-center" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-              <div class="font-mono text-sm font-bold" style="color: var(--accent);">94%</div>
+              <div class="font-mono text-sm font-bold tabular-nums" style="color: var(--accent);">94%</div>
               <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">Strateji</div>
             </div>
             <div class="p-3 rounded-xl border text-center" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-              <div class="font-mono text-sm font-bold" style="color: var(--accent);">90%</div>
+              <div class="font-mono text-sm font-bold tabular-nums" style="color: var(--accent);">90%</div>
               <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">Analiz</div>
             </div>
             <div class="p-3 rounded-xl border text-center" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-              <div class="font-mono text-sm font-bold" style="color: var(--accent);">88%</div>
-              <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">Takım Oyunu</div>
+              <div class="font-mono text-sm font-bold tabular-nums" style="color: var(--accent);">88%</div>
+              <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">Takım</div>
             </div>
           </div>
         </article>
 
         <!-- Kart 3: Müzik & Ritim -->
-        <article class="bento-card lg:col-span-6 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+        <article class="surface-card lg:col-span-6 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl flex items-center justify-center border"
-                   style="background-color: var(--accent-soft); border-color: var(--border-strong); color: var(--accent);">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center border"
+                   style="background-color: var(--accent-soft); border-color: var(--border-hover); color: var(--accent);">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M9 18V5l12-2v13"></path>
                   <circle cx="6" cy="18" r="3"></circle>
@@ -686,19 +717,18 @@
                 </svg>
               </div>
               <div>
-                <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Akış & Atmosfer</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Akış & Atmosfer</span>
                 <h3 class="font-display text-xl font-bold">Müzik & Ritim</h3>
               </div>
             </div>
 
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Kod yazarken ve sistem analizi yaparken akışa girmemi sağlayan ritimler dinlemek, farklı türler arasında yeni ses manzaraları keşfetmek.
+              Kod yazarken ve sistem analizi yaparken zihinsel akışı koruyan ses manzaraları ve ritimler keşfetmek.
             </p>
           </div>
 
-          <!-- Müzik Türü Hapları (Üstteki Müzik Çalar ile Senkronize) -->
           <div class="space-y-2.5">
-            <div class="font-mono text-[11px]" style="color: var(--text-muted);">Türe tıkla ve kodlama atmosferini değiştir:</div>
+            <div class="font-mono text-[11px]" style="color: var(--text-muted);">Çalarla senkronize atmosfer seç:</div>
             <div class="flex flex-wrap gap-2" id="genre-sync-pills">
               <button type="button" data-track-idx="0" class="genre-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-all cursor-pointer chip-active"
                       style="border-color: var(--border-hairline);">Synthwave</button>
@@ -706,8 +736,6 @@
                       style="background-color: var(--input-bg); border-color: var(--border-hairline);">Lo-Fi Beats</button>
               <button type="button" data-track-idx="2" class="genre-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-all cursor-pointer"
                       style="background-color: var(--input-bg); border-color: var(--border-hairline);">Elektronik</button>
-              <button type="button" data-track-idx="0" class="genre-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-all cursor-pointer"
-                      style="background-color: var(--input-bg); border-color: var(--border-hairline);">Post-Rock</button>
             </div>
           </div>
         </article>
@@ -715,133 +743,154 @@
     </section>
 
     <!-- ======================================================================
-         4. ETKİLEŞİMLİ LİNUX / ROTA MİNİ-TERMİNALİ
+         4. ETKİLEŞİMLİ ROTA TERMİNALİ
          ====================================================================== -->
-    <section id="terminal" class="space-y-6 reveal">
-      <div class="space-y-2">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">02 // KOMUT SATIRI ARAYÜZÜ</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Etkileşimli ROTA Terminali</h2>
+    <section id="terminal" class="space-y-6 reveal scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">02 // KOMUT SATIRI ARAYÜZÜ</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em]">Etkileşimli ROTA Terminali</h2>
+        </div>
+        <span class="font-mono text-xs" style="color: var(--text-muted);">İpucu: Tab ile tamamla • ↑/↓ geçmişi gez</span>
       </div>
 
       <div class="rounded-3xl overflow-hidden border shadow-2xl" style="background-color: var(--terminal-bg); border-color: var(--border-hairline);">
-        <!-- Pencere Üst Çubuğu -->
-        <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800 bg-slate-900/80">
+        <!-- Pencere Başlık Çubuğu -->
+        <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800/90 bg-slate-900/75">
           <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
-            <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+            <span class="w-3 h-3 rounded-full bg-rose-500/85"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/85"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/85"></span>
           </div>
-          <div class="font-mono text-xs text-slate-400">zsh — taha@rota</div>
-          <div class="font-mono text-[10px] text-emerald-400 hidden sm:block">SSH: SECURED</div>
+          <div class="font-mono text-xs text-slate-400">zsh — taha@rota:~</div>
+          <div class="font-mono text-[10px] text-emerald-400 hidden sm:flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            SSH: ED25519
+          </div>
         </div>
 
-        <!-- Terminal Çıktı Alanı -->
-        <div id="terminal-output" class="terminal-scroll p-5 sm:p-6 font-mono text-xs sm:text-sm text-slate-200 space-y-2.5 h-80 overflow-y-auto leading-relaxed">
-          <!-- Başlangıç Neofetch Çıktısı JS ile doldurulur -->
+        <!-- Çıktı Alanı -->
+        <div id="terminal-output" class="terminal-scroll p-5 sm:p-6 font-mono text-xs sm:text-sm text-slate-200 space-y-2.5 h-80 overflow-y-auto leading-relaxed"></div>
+
+        <!-- Hızlı Komutlar -->
+        <div class="px-5 py-2.5 border-t border-slate-800/80 bg-slate-900/40 flex flex-wrap items-center gap-1.5">
+          <span class="font-mono text-[11px] text-slate-500 mr-1">Komutlar:</span>
+          <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/80 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">help</button>
+          <button type="button" data-cmd="whoami" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/80 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">whoami</button>
+          <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/80 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">skills</button>
+          <button type="button" data-cmd="projects" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/80 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">projects</button>
+          <button type="button" data-cmd="contact" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/80 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">contact</button>
+          <button type="button" data-cmd="theme" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/80 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">theme</button>
+          <button type="button" data-cmd="clear" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/80 text-rose-300 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer">clear</button>
         </div>
 
-        <!-- Hızlı Komut Çipleri -->
-        <div class="px-5 py-2.5 border-t border-slate-800/80 bg-slate-900/40 flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[11px] text-slate-500 mr-1">Hızlı komutlar:</span>
-          <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/90 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">help</button>
-          <button type="button" data-cmd="whoami" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/90 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">whoami</button>
-          <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/90 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">skills</button>
-          <button type="button" data-cmd="interests" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/90 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">interests</button>
-          <button type="button" data-cmd="projects" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/90 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">projects</button>
-          <button type="button" data-cmd="rota" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/90 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">rota</button>
-          <button type="button" data-cmd="theme" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/90 text-slate-300 hover:bg-ember-600 hover:text-white transition-colors cursor-pointer">theme</button>
-          <button type="button" data-cmd="clear" class="term-chip px-2.5 py-1 rounded-md font-mono text-xs bg-slate-800/90 text-rose-300 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer">clear</button>
-        </div>
-
-        <!-- Komut Giriş Satırı -->
-        <form id="terminal-form" class="px-5 py-3.5 border-t border-slate-800 flex items-center gap-2 bg-slate-950/70">
+        <!-- Komut Girişi -->
+        <form id="terminal-form" class="px-5 py-3.5 border-t border-slate-800 flex items-center gap-2 bg-slate-950/75">
           <span class="font-mono text-xs sm:text-sm font-semibold text-ember-400 flex-shrink-0">taha@rota:~$</span>
           <input id="terminal-input" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="Bir komut yazın (örn: help, whoami, theme)..."
+                 placeholder="Komut yazın (help, whoami, contact, theme)..."
                  class="w-full bg-transparent text-slate-100 font-mono text-xs sm:text-sm focus:outline-none placeholder:text-slate-600" />
         </form>
       </div>
     </section>
 
     <!-- ======================================================================
-         5. GÜVENLİK LABORATUVARI & ÖNE ÇIKAN ÇALIŞMALAR
+         5. GÜVENLİK LABORATUVARI & PROJELER
          ====================================================================== -->
-    <section id="guvenlik-lab" class="space-y-10 reveal">
+    <section id="guvenlik-lab" class="space-y-10 reveal scroll-mt-24">
       <div class="space-y-2">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">03 // UYGULAMALI ARAÇ & PROJELER</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Güvenlik Laboratuvarı & Çalışmalar</h2>
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">03 // UYGULAMALI ARAÇ & ÇALIŞMALAR</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em]">Güvenlik Laboratuvarı & Projeler</h2>
       </div>
 
-      <!-- BÖLÜM A: Canlı Parola Dayanıklılık & Entropi Analizörü -->
-      <div class="bento-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <!-- Parola Entropi Analizörü -->
+      <div class="surface-card rounded-3xl p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
-            <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold" style="color: var(--accent);">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              CANLI İSTEMCİ TARAFLI ARAÇ
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--accent);">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              İstemci Taraflı Analiz Aracı
             </div>
-            <h3 class="font-display text-xl sm:text-2xl font-bold">Parola Dayanıklılık & Entropi Analizörü</h3>
+            <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight">Parola Dayanıklılık & Entropi Analizörü</h3>
           </div>
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-mono text-emerald-500 border-emerald-500/30 bg-emerald-500/10 self-start sm:self-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-mono text-emerald-500 border-emerald-500/25 bg-emerald-500/10 self-start sm:self-auto">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
-            Tamamen tarayıcınızda çalışır, veri gönderilmez.
+            %100 yerel — ağa veri gönderilmez
           </div>
         </div>
 
-        <!-- Girdi + Göster/Gizle + Güçlü Parola Üret -->
+        <!-- Girdi ve Aksiyonlar -->
         <div class="flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <input id="pwd-input" type="password" autocomplete="off"
-                   placeholder="Test etmek istediğiniz parolayı yazın..."
-                   class="theme-input w-full pl-4 pr-12 py-3.5 rounded-xl font-mono text-sm" />
-            <button id="pwd-toggle-vis" type="button" aria-label="Parolayı göster veya gizle"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg transition-colors cursor-pointer"
-                    style="color: var(--text-muted);">
-              <svg id="eye-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
+                   placeholder="Analiz etmek istediğiniz parolayı yazın..."
+                   class="theme-input w-full pl-4 pr-20 py-3.5 rounded-xl font-mono text-sm" />
+            <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              <button id="pwd-copy-btn" type="button" title="Parolayı kopyala" aria-label="Parolayı kopyala"
+                      class="p-1.5 rounded-lg transition-colors hover:text-ember-500 cursor-pointer"
+                      style="color: var(--text-muted);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+              <button id="pwd-toggle-vis" type="button" title="Göster / Gizle" aria-label="Parolayı göster veya gizle"
+                      class="p-1.5 rounded-lg transition-colors hover:text-ember-500 cursor-pointer"
+                      style="color: var(--text-muted);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
           </div>
+
           <button id="pwd-generate-btn" type="button"
                   class="px-5 py-3.5 rounded-xl font-semibold text-sm text-white transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer flex-shrink-0"
-                  style="background: linear-gradient(135deg, #E86A24, #C2581A);">
+                  style="background: linear-gradient(135deg, #F97316, #C2410C);">
             Güçlü Parola Üret
           </button>
         </div>
 
-        <!-- Analiz Sonuçları Grid -->
+        <!-- Analiz Sonuçları -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Sol: Güç Çubuğu + Metrikler -->
           <div class="lg:col-span-7 space-y-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between text-xs font-semibold">
                 <span style="color: var(--text-secondary);">Dayanıklılık Seviyesi</span>
                 <span id="pwd-strength-label" class="font-mono">Bekleniyor</span>
               </div>
-              <div class="h-2.5 rounded-full overflow-hidden" style="background-color: var(--border-hairline);">
-                <div id="pwd-strength-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: #64748B;"></div>
+              <!-- 4 Segmentli Modern Güç Çubuğu -->
+              <div class="grid grid-cols-4 gap-2" id="pwd-segments">
+                <div class="h-2 rounded-full transition-colors duration-300" style="background-color: var(--border-hairline);"></div>
+                <div class="h-2 rounded-full transition-colors duration-300" style="background-color: var(--border-hairline);"></div>
+                <div class="h-2 rounded-full transition-colors duration-300" style="background-color: var(--border-hairline);"></div>
+                <div class="h-2 rounded-full transition-colors duration-300" style="background-color: var(--border-hairline);"></div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <div class="p-4 rounded-2xl border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-                <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Entropi (Bit)</div>
-                <div id="pwd-entropy" class="font-mono text-2xl font-bold mt-1">0 bit</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-2xl border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
+                <div class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Entropi</div>
+                <div id="pwd-entropy" class="font-mono text-xl font-bold mt-1 tabular-nums">0 bit</div>
               </div>
-              <div class="p-4 rounded-2xl border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-                <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Tahmini Kırılma Süresi</div>
-                <div id="pwd-crack-time" class="font-mono text-base sm:text-lg font-bold mt-1.5 truncate">—</div>
+              <div class="p-3.5 rounded-2xl border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
+                <div class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Çevrimdışı (GPU)</div>
+                <div id="pwd-crack-offline" class="font-mono text-sm font-bold mt-1.5 truncate">—</div>
+              </div>
+              <div class="p-3.5 rounded-2xl border" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
+                <div class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Çevrimiçi (Sınırlı)</div>
+                <div id="pwd-crack-online" class="font-mono text-sm font-bold mt-1.5 truncate">—</div>
               </div>
             </div>
           </div>
 
-          <!-- Sağ: Canlı Güvenlik Kontrol Listesi -->
-          <div class="lg:col-span-5 p-4 rounded-2xl border space-y-2.5 text-xs sm:text-sm" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-            <div class="font-mono text-[11px] uppercase tracking-wider mb-1" style="color: var(--text-muted);">Güvenlik Kontrol Listesi</div>
+          <!-- Kontrol Listesi -->
+          <div class="lg:col-span-5 p-4 rounded-2xl border space-y-2 text-xs sm:text-[13px]" style="background-color: var(--input-bg); border-color: var(--border-hairline);">
+            <div class="font-mono text-[10px] uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Güvenlik Kriterleri</div>
             <div id="chk-len" class="flex items-center gap-2.5 transition-colors" style="color: var(--text-muted);">
               <span class="chk-dot w-4 h-4 rounded-full border flex items-center justify-center text-[10px]">○</span>
               <span>En az 12 karakter</span>
@@ -866,10 +915,10 @@
         </div>
       </div>
 
-      <!-- BÖLÜM B: Filtrelenebilir Proje & Çalışma Kartları -->
+      <!-- Filtrelenebilir Projeler -->
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <h3 class="font-display text-xl sm:text-2xl font-bold">Öne Çıkan Çalışmalar & Notlar</h3>
+          <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight">Öne Çıkan Çalışmalar & Notlar</h3>
           <div class="flex flex-wrap gap-2" id="project-filters">
             <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-all cursor-pointer chip-active"
                     style="border-color: var(--border-hairline);">Tümü</button>
@@ -883,60 +932,57 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="projects-grid">
-          <!-- Proje 1 -->
           <article data-category="siber" data-project-id="0"
-                   class="project-card bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group">
+                   class="project-card surface-card rounded-3xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold" style="background-color: var(--accent-soft); color: var(--accent);">Siber Güvenlik</span>
-                <span class="font-mono text-xs transition-transform group-hover:translate-x-1" style="color: var(--text-muted);">İncele →</span>
+                <span class="font-mono text-xs transition-transform group-hover:translate-x-1" style="color: var(--text-muted);">Detay →</span>
               </div>
               <h4 class="font-display text-lg font-bold group-hover:text-ember-500 transition-colors">Ağ Trafiği Gözlem Notları</h4>
               <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
                 Yerel ağ paketlerini analiz ederek TCP/IP el sıkışma ve protokol akışlarını görselleştiren eğitim çalışması.
               </p>
             </div>
-            <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--border-hairline);">
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t" style="border-color: var(--border-hairline);">
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">Wireshark</span>
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">TCP/IP</span>
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">Python</span>
             </div>
           </article>
 
-          <!-- Proje 2 -->
           <article data-category="rota" data-project-id="1"
-                   class="project-card bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group">
+                   class="project-card surface-card rounded-3xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold" style="background-color: var(--accent-soft); color: var(--accent);">ROTA</span>
-                <span class="font-mono text-xs transition-transform group-hover:translate-x-1" style="color: var(--text-muted);">İncele →</span>
+                <span class="font-mono text-xs transition-transform group-hover:translate-x-1" style="color: var(--text-muted);">Detay →</span>
               </div>
               <h4 class="font-display text-lg font-bold group-hover:text-ember-500 transition-colors">ROTA Başlangıç & CTF Rehberi</h4>
               <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
                 Topluluk içi yeni üyeler için Linux temelleri, terminal kısayolları ve temel CTF çözüm metodolojisi dokümantasyonu.
               </p>
             </div>
-            <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--border-hairline);">
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t" style="border-color: var(--border-hairline);">
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">Linux</span>
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">CTF</span>
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">Dokümantasyon</span>
             </div>
           </article>
 
-          <!-- Proje 3 -->
           <article data-category="araclar" data-project-id="2"
-                   class="project-card bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group">
+                   class="project-card surface-card rounded-3xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold" style="background-color: var(--accent-soft); color: var(--accent);">Araçlar</span>
-                <span class="font-mono text-xs transition-transform group-hover:translate-x-1" style="color: var(--text-muted);">İncele →</span>
+                <span class="font-mono text-xs transition-transform group-hover:translate-x-1" style="color: var(--text-muted);">Detay →</span>
               </div>
               <h4 class="font-display text-lg font-bold group-hover:text-ember-500 transition-colors">Minimalist Odak & Ritim Paneli</h4>
               <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
                 Kodlama oturumları sırasında dikkat dağınıklığını azaltan zamanlayıcı ve atmosfer kontrol arayüzü.
               </p>
             </div>
-            <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--border-hairline);">
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t" style="border-color: var(--border-hairline);">
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">HTML/CSS</span>
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">JS</span>
               <span class="px-2 py-0.5 rounded-md font-mono text-[11px]" style="background-color: var(--input-bg); color: var(--text-muted);">UI/UX</span>
@@ -947,20 +993,19 @@
     </section>
 
     <!-- ======================================================================
-         6. ROTA YOL HARİTASI (ÖĞRENME & GELİŞİM ZAMAN ÇİZELGESİ)
+         6. ROTA YOL HARİTASI
          ====================================================================== -->
-    <section id="yol-haritasi" class="space-y-8 reveal">
+    <section id="yol-haritasi" class="space-y-8 reveal scroll-mt-24">
       <div class="space-y-2">
         <span class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">04 // GELİŞİM ROTASI</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">ROTA Yol Haritası</h2>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em]">ROTA Yol Haritası</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Adım 01 -->
-        <div class="bento-card rounded-3xl p-6 space-y-4">
+        <div class="surface-card rounded-3xl p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-2xl font-extrabold opacity-40">01</span>
-            <span class="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">Tamamlandı</span>
+            <span class="font-mono text-2xl font-extrabold opacity-35 tabular-nums">01</span>
+            <span class="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/25">Tamamlandı</span>
           </div>
           <h3 class="font-display text-lg font-bold">Sistem & Ağ Temelleri</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
@@ -968,12 +1013,11 @@
           </p>
         </div>
 
-        <!-- Adım 02 -->
-        <div class="bento-card rounded-3xl p-6 space-y-4" style="border-color: var(--border-strong);">
+        <div class="surface-card rounded-3xl p-6 space-y-4" style="border-color: var(--border-hover);">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-2xl font-extrabold" style="color: var(--accent);">02</span>
+            <span class="font-mono text-2xl font-extrabold tabular-nums" style="color: var(--accent);">02</span>
             <span class="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold border"
-                  style="background-color: var(--accent-soft); color: var(--accent); border-color: var(--border-strong);">Devam Ediyor</span>
+                  style="background-color: var(--accent-soft); color: var(--accent); border-color: var(--border-hover);">Devam Ediyor</span>
           </div>
           <h3 class="font-display text-lg font-bold">Web Güvenliği & Analiz</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
@@ -981,23 +1025,21 @@
           </p>
         </div>
 
-        <!-- Adım 03 -->
-        <div class="bento-card rounded-3xl p-6 space-y-4">
+        <div class="surface-card rounded-3xl p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-2xl font-extrabold opacity-40">03</span>
+            <span class="font-mono text-2xl font-extrabold opacity-35 tabular-nums">03</span>
             <span class="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold border"
                   style="background-color: var(--input-bg); color: var(--text-muted); border-color: var(--border-hairline);">Sırada</span>
           </div>
-          <h3 class="font-display text-lg font-bold">Otomasyon & Güvenlik Araçları</h3>
+          <h3 class="font-display text-lg font-bold">Otomasyon & Araçlar</h3>
           <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
             Python & Bash kullanarak özel güvenlik betikleri ve ağ tarama araçları geliştirme.
           </p>
         </div>
 
-        <!-- Adım 04 -->
-        <div class="bento-card rounded-3xl p-6 space-y-4">
+        <div class="surface-card rounded-3xl p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-2xl font-extrabold opacity-40">04</span>
+            <span class="font-mono text-2xl font-extrabold opacity-35 tabular-nums">04</span>
             <span class="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold border"
                   style="background-color: var(--input-bg); color: var(--text-muted); border-color: var(--border-hairline);">Hedef</span>
           </div>
@@ -1010,76 +1052,98 @@
     </section>
 
     <!-- ======================================================================
-         7. İLETİŞİM & BAĞLANTI BÖLÜMÜ
+         7. İLETİŞİM BÖLÜMÜ
          ====================================================================== -->
-    <section id="iletisim" class="space-y-8 reveal">
+    <section id="iletisim" class="space-y-8 reveal scroll-mt-24">
       <div class="space-y-2">
         <span class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">05 // BAĞLANTI KUR</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">İletişim</h2>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em]">İletişim</h2>
       </div>
 
-      <div class="bento-card rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-        <!-- Sol: Davet, Tek Tıkla E-posta Kopyalama & Sosyal Bağlantılar -->
+      <div class="surface-card rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <!-- Sol: E-posta & Sosyal Ağlar -->
         <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
           <div class="space-y-3">
-            <h3 class="font-display text-2xl font-bold leading-snug">
+            <h3 class="font-display text-2xl font-bold leading-snug tracking-tight">
               Bir fikrin mi var ya da ROTA hakkında konuşmak mı istiyorsun?
             </h3>
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Siber güvenlik projeleri, CTF takımları, strateji oyunları veya sadece teknoloji sohbeti için bana her zaman ulaşabilirsin.
+              Siber güvenlik projeleri, CTF takımları, strateji oyunları veya teknoloji sohbeti için bana doğrudan ulaşabilirsin.
             </p>
           </div>
 
-          <!-- Tek Tıkla E-posta Kopyalama -->
+          <!-- E-posta Kopyalama & Mailto -->
           <div class="space-y-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Doğrudan E-posta</span>
-            <button id="copy-email-btn" type="button"
-                    class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border font-mono text-sm transition-all hover:border-ember-500 active:scale-[0.99] cursor-pointer"
-                    style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-              <span class="truncate">muhammettahaarslan@gmail.com</span>
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold flex-shrink-0" style="color: var(--accent);">
+            <span class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Doğrudan E-posta</span>
+            <div class="flex gap-2">
+              <button id="copy-email-btn" type="button"
+                      class="flex-1 min-w-0 flex items-center justify-between gap-2 px-4 py-3 rounded-xl border font-mono text-xs sm:text-sm transition-all hover:border-ember-500 active:scale-[0.99] cursor-pointer"
+                      style="background-color: var(--input-bg); border-color: var(--border-hairline);">
+                <span class="truncate">muhammettahaarslan@gmail.com</span>
+                <span class="inline-flex items-center gap-1 text-xs font-semibold flex-shrink-0" style="color: var(--accent);">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Kopyala
+                </span>
+              </button>
+              <a href="mailto:muhammettahaarslan@gmail.com" title="E-posta uygulaması ile aç" aria-label="E-posta gönder"
+                 class="w-11 rounded-xl border flex items-center justify-center transition-all hover:border-ember-500 flex-shrink-0"
+                 style="background-color: var(--input-bg); border-color: var(--border-hairline); color: var(--text-primary);">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
-                Kopyala
-              </span>
-            </button>
+              </a>
+            </div>
           </div>
 
-          <!-- Sosyal Platform Linkleri -->
+          <!-- Platformlar -->
           <div class="space-y-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Platformlar</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Platformlar</span>
             <div class="grid grid-cols-2 gap-2.5">
               <a href="https://github.com" target="_blank" rel="noopener noreferrer"
-                 class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all hover:border-ember-500"
+                 class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all hover:border-ember-500 group"
                  style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-                GitHub
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                  GitHub
+                </span>
+                <span class="opacity-40 group-hover:opacity-100 transition-opacity">↗</span>
               </a>
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
-                 class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all hover:border-ember-500"
+                 class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all hover:border-ember-500 group"
                  style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                LinkedIn
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  LinkedIn
+                </span>
+                <span class="opacity-40 group-hover:opacity-100 transition-opacity">↗</span>
               </a>
               <a href="https://tryhackme.com" target="_blank" rel="noopener noreferrer"
-                 class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all hover:border-ember-500"
+                 class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all hover:border-ember-500 group"
                  style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                TryHackMe
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  TryHackMe
+                </span>
+                <span class="opacity-40 group-hover:opacity-100 transition-opacity">↗</span>
               </a>
               <a href="https://discord.com" target="_blank" rel="noopener noreferrer"
-                 class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all hover:border-ember-500"
+                 class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all hover:border-ember-500 group"
                  style="background-color: var(--input-bg); border-color: var(--border-hairline);">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0c-.17-.39-.41-.87-.62-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
-                Discord
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0c-.17-.39-.41-.87-.62-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
+                  Discord
+                </span>
+                <span class="opacity-40 group-hover:opacity-100 transition-opacity">↗</span>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Sağ: Çalışan Hızlı Mesaj Formu -->
+        <!-- Sağ: Mesaj Formu -->
         <div class="lg:col-span-7">
           <form id="contact-form" class="space-y-4" novalidate>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1098,7 +1162,7 @@
             <div class="space-y-1.5">
               <label for="c-topic" class="block text-xs font-semibold" style="color: var(--text-secondary);">Konu</label>
               <select id="c-topic" class="theme-input w-full px-4 py-3 rounded-xl text-sm cursor-pointer">
-                <option value="ROTA">ROTA Topluluğu</option>
+                <option value="ROTA Topluluğu">ROTA Topluluğu</option>
                 <option value="Siber Güvenlik">Siber Güvenlik</option>
                 <option value="Oyun & Müzik">Oyun & Müzik</option>
                 <option value="Diğer">Diğer</option>
@@ -1113,9 +1177,9 @@
 
             <div id="form-feedback" class="hidden text-xs font-medium px-4 py-3 rounded-xl border"></div>
 
-            <button type="submit"
-                    class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm text-white transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer"
-                    style="background: linear-gradient(135deg, #E86A24, #C2581A); box-shadow: 0 10px 24px -6px var(--accent-glow);">
+            <button id="submit-btn" type="submit"
+                    class="w-full sm:w-auto px-7 py-3 rounded-xl font-semibold text-sm text-white transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer"
+                    style="background: linear-gradient(135deg, #F97316, #C2410C); box-shadow: 0 10px 24px -6px var(--accent-glow);">
               Mesaj Gönder
             </button>
           </form>
@@ -1125,27 +1189,50 @@
   </main>
 
   <!-- ========================================================================
-       MODERN ALT BİLGİ (FOOTER)
+       ALT BİLGİ (FOOTER)
        ======================================================================== -->
-  <footer class="border-t mt-12" style="border-color: var(--border-hairline);">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm" style="color: var(--text-muted);">
-      <div class="font-mono">ROTA Tanıtım Sayfası • Taha • © 2026</div>
-      <a href="#hakkimda"
-         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border font-medium transition-colors hover:border-ember-500"
-         style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
-        Yukarı Çık
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
-      </a>
+  <footer class="border-t mt-16" style="border-color: var(--border-hairline);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm" style="color: var(--text-muted);">
+      <div class="font-mono">ROTA • Taha — © 2026</div>
+      <div class="flex items-center gap-3">
+        <button id="footer-cmd-btn" type="button" class="font-mono text-xs hover:text-ember-500 transition-colors cursor-pointer">Ctrl + K ile Gezin</button>
+        <span class="opacity-30">|</span>
+        <a href="#hakkimda"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-medium transition-colors hover:border-ember-500"
+           style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
+          Yukarı
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
   </footer>
+
+  <!-- ========================================================================
+       KOMUT PALETİ (CTRL + K / ⌘K)
+       ======================================================================== -->
+  <div id="cmd-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-[14vh] p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Hızlı erişim menüsü">
+    <div class="w-full max-w-lg rounded-2xl border shadow-2xl overflow-hidden"
+         style="background-color: var(--bg-surface-solid); border-color: var(--border-hairline);">
+      <div class="px-4 py-3.5 border-b flex items-center gap-3" style="border-color: var(--border-hairline);">
+        <svg class="w-4 h-4 flex-shrink-0" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="cmd-search" type="text" placeholder="Bölüme git veya eylem çalıştır..."
+               class="w-full bg-transparent text-sm focus:outline-none" style="color: var(--text-primary);" />
+        <kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: var(--kbd-bg); color: var(--text-muted);">ESC</kbd>
+      </div>
+      <div id="cmd-list" class="p-2 max-h-72 overflow-y-auto space-y-1 text-sm"></div>
+    </div>
+  </div>
 
   <!-- ========================================================================
        PROJE DETAY MODALI
        ======================================================================== -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="w-full max-w-lg rounded-3xl border p-6 sm:p-7 space-y-5 shadow-2xl transition-all"
+    <div class="w-full max-w-lg rounded-3xl border p-6 sm:p-7 space-y-5 shadow-2xl"
          style="background-color: var(--bg-surface-solid); border-color: var(--border-hairline);">
       <div class="flex items-start justify-between gap-4">
         <div class="space-y-1">
@@ -1162,65 +1249,138 @@
       <p id="modal-desc" class="text-sm leading-relaxed" style="color: var(--text-secondary);"></p>
 
       <div class="space-y-2">
-        <div class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">Temel Kazanımlar & Hedefler</div>
+        <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Temel Kazanımlar & Hedefler</div>
         <ul id="modal-learnings" class="space-y-1.5 text-sm list-disc list-inside" style="color: var(--text-primary);"></ul>
       </div>
 
-      <div class="flex flex-wrap gap-2 pt-2 border-t" id="modal-tags" style="border-color: var(--border-hairline);"></div>
+      <div class="flex flex-wrap gap-2 pt-3 border-t" id="modal-tags" style="border-color: var(--border-hairline);"></div>
     </div>
   </div>
 
   <!-- ========================================================================
        TOAST BİLDİRİMİ
        ======================================================================== -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-3 rounded-xl border font-mono text-xs font-semibold shadow-xl flex items-center gap-2"
-       style="background-color: var(--bg-surface-solid); border-color: var(--border-strong); color: var(--text-primary);">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-3 rounded-xl border font-mono text-xs font-semibold shadow-xl flex items-center gap-2.5"
+       style="background-color: var(--bg-surface-solid); border-color: var(--border-hover); color: var(--text-primary);">
     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-    <span id="toast-msg">Kopyalandı!</span>
+    <span id="toast-msg">Kopyalandı</span>
   </div>
 
   <!-- ========================================================================
-       JAVASCRIPT UYGULAMA MANTIĞI
+       UYGULAMA MANTIĞI (JAVASCRIPT)
        ======================================================================== -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      const USER_EMAIL = "muhammettahaarslan@gmail.com";
+
       /* ----------------------------------------------------------------------
-         1. TEMA YÖNETİMİ (DARK / LIGHT + LOCALSTORAGE)
+         YARDIMCILAR: TOAST & MODERN PANO KOPYALAMA
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById("toast");
+      const toastMsgEl = document.getElementById("toast-msg");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.remove("opacity-0", "translate-y-3");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add("opacity-0", "translate-y-3");
+        }, 2600);
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+          }
+          showToast(successMsg);
+        } catch {
+          showToast(`Kopyalanamadı: ${text}`);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         1. TEMA YÖNETİMİ
          ---------------------------------------------------------------------- */
       const htmlEl = document.documentElement;
       const themeToggleBtn = document.getElementById("theme-toggle");
       const themeIconEl = document.getElementById("theme-icon");
-      const themeLabelEl = document.getElementById("theme-label");
 
       const sunSVG = `<svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
       const moonSVG = `<svg class="w-4 h-4 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
       function applyTheme(theme) {
         htmlEl.setAttribute("data-theme", theme);
-        try { localStorage.setItem("rota-taha-theme", theme); } catch (e) {}
-        if (theme === "dark") {
-          themeIconEl.innerHTML = sunSVG;
-          themeLabelEl.textContent = "Açık Tema";
-        } else {
-          themeIconEl.innerHTML = moonSVG;
-          themeLabelEl.textContent = "Koyu Tema";
-        }
+        try { localStorage.setItem("rota-taha-theme", theme); } catch {}
+        themeIconEl.innerHTML = theme === "dark" ? sunSVG : moonSVG;
       }
 
       const savedTheme = (() => {
-        try { return localStorage.getItem("rota-taha-theme"); } catch (e) { return null; }
+        try { return localStorage.getItem("rota-taha-theme"); } catch { return null; }
       })();
       applyTheme(savedTheme || "dark");
 
       function toggleTheme() {
-        const current = htmlEl.getAttribute("data-theme");
-        applyTheme(current === "dark" ? "light" : "dark");
+        const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        showToast(next === "dark" ? "Koyu tema aktif" : "Açık tema aktif");
       }
 
       themeToggleBtn.addEventListener("click", toggleTheme);
 
       /* ----------------------------------------------------------------------
-         2. MOBİL MENÜ KONTROLÜ
+         2. CANLI SAAT, SCROLL PROGRESS & SCROLL SPY
+         ---------------------------------------------------------------------- */
+      const liveClockEl = document.getElementById("live-clock");
+      function updateClock() {
+        try {
+          const now = new Date();
+          liveClockEl.textContent = now.toLocaleTimeString("tr-TR", {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone: "Europe/Istanbul"
+          });
+        } catch {
+          liveClockEl.textContent = "UTC+3";
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      const progressEl = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progressEl.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : "0%";
+      }, { passive: true });
+
+      const navLinks = document.querySelectorAll(".nav-link");
+      const sections = document.querySelectorAll("section[id]");
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${id}`));
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((sec) => spyObserver.observe(sec));
+
+      /* ----------------------------------------------------------------------
+         3. MOBİL MENÜ, SPOTLIGHT & SCROLL REVEAL
          ---------------------------------------------------------------------- */
       const mobileMenuBtn = document.getElementById("mobile-menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
@@ -1229,7 +1389,6 @@
         const isHidden = mobileMenu.classList.toggle("hidden");
         mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
       });
-
       document.querySelectorAll(".mobile-nav-link").forEach((link) => {
         link.addEventListener("click", () => {
           mobileMenu.classList.add("hidden");
@@ -1237,10 +1396,7 @@
         });
       });
 
-      /* ----------------------------------------------------------------------
-         3. SPOTLIGHT HOVER EFEKTİ & SCROLL REVEAL
-         ---------------------------------------------------------------------- */
-      document.querySelectorAll(".bento-card").forEach((card) => {
+      document.querySelectorAll(".surface-card").forEach((card) => {
         card.addEventListener("mousemove", (e) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
@@ -1257,12 +1413,12 @@
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.08 }
       );
       document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
       /* ----------------------------------------------------------------------
-         4. ANİMASYONLU DAKTİLO ALT BAŞLIK
+         4. DAKTİLO ALT BAŞLIK
          ---------------------------------------------------------------------- */
       const typingEl = document.getElementById("typing-text");
       const phrases = [
@@ -1270,61 +1426,39 @@
         "Ağ güvenliği ve dijital savunma analizleri.",
         "Strateji, odak ve ritimle üretiyorum."
       ];
-      let phraseIdx = 0;
-      let charIdx = 0;
-      let isDeleting = false;
+      let pIdx = 0, cIdx = 0, deleting = false;
 
       function typeLoop() {
-        const current = phrases[phraseIdx];
-        if (!isDeleting) {
-          typingEl.textContent = current.slice(0, charIdx + 1);
-          charIdx++;
-          if (charIdx === current.length) {
-            isDeleting = true;
-            setTimeout(typeLoop, 2000);
-            return;
-          }
-          setTimeout(typeLoop, 48);
+        const current = phrases[pIdx];
+        if (!deleting) {
+          typingEl.textContent = current.slice(0, ++cIdx);
+          if (cIdx === current.length) { deleting = true; setTimeout(typeLoop, 2200); return; }
+          setTimeout(typeLoop, 46);
         } else {
-          typingEl.textContent = current.slice(0, charIdx - 1);
-          charIdx--;
-          if (charIdx === 0) {
-            isDeleting = false;
-            phraseIdx = (phraseIdx + 1) % phrases.length;
-            setTimeout(typeLoop, 320);
-            return;
-          }
-          setTimeout(typeLoop, 26);
+          typingEl.textContent = current.slice(0, --cIdx);
+          if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; setTimeout(typeLoop, 300); return; }
+          setTimeout(typeLoop, 24);
         }
       }
       typeLoop();
 
       /* ----------------------------------------------------------------------
-         5. KODLAMA MODU MÜZİK ÇALAR + OPSİYONEL WEB AUDIO AMBIENT SES
+         5. MÜZİK ÇALAR + TIKLANABİLİR İLERLEME ÇUBUĞU
          ---------------------------------------------------------------------- */
       const tracks = [
         { title: "Midnight Terminal", genre: "Synthwave • Odak", duration: "04:15", seconds: 255, freq: 110 },
         { title: "Deep Packet", genre: "Lo-Fi Focus • Analiz", duration: "03:48", seconds: 228, freq: 130.81 },
         { title: "Firewall Pulse", genre: "Cyberpunk Ambient", duration: "05:02", seconds: 302, freq: 98 }
       ];
-
-      let currentTrackIdx = 0;
-      let isPlaying = false;
-      let progressSec = 72;
-      let playerTimer = null;
-
-      // Web Audio API (Varsayılan sessiz, kullanıcı isterse yumuşak ambient akor açar)
-      let audioCtx = null;
-      let gainNode = null;
-      let osc1 = null;
-      let osc2 = null;
-      let ambientEnabled = false;
+      let currentTrackIdx = 0, isPlaying = false, progressSec = 72, playerTimer = null;
+      let audioCtx = null, gainNode = null, osc1 = null, osc2 = null, ambientEnabled = false;
 
       const trackTitleEl = document.getElementById("track-title");
       const trackGenreEl = document.getElementById("track-genre");
       const trackDurationEl = document.getElementById("track-duration");
       const trackCurrentEl = document.getElementById("track-current-time");
       const trackProgressEl = document.getElementById("track-progress");
+      const trackSeekBar = document.getElementById("track-seek-bar");
       const trackIndexLabel = document.getElementById("track-index-label");
       const eqVisualizer = document.getElementById("eq-visualizer");
       const playPauseBtn = document.getElementById("play-pause-btn");
@@ -1332,27 +1466,20 @@
       const ambientBtn = document.getElementById("ambient-audio-btn");
       const audioStatusEl = document.getElementById("audio-status");
 
-      function formatTime(sec) {
-        const m = String(Math.floor(sec / 60)).padStart(2, "0");
-        const s = String(sec % 60).padStart(2, "0");
-        return `${m}:${s}`;
-      }
+      const formatTime = (sec) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 
       function updateAmbientTone() {
         if (!ambientEnabled || !isPlaying) {
-          if (gainNode && audioCtx) {
-            gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
-          }
+          if (gainNode && audioCtx) gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
           return;
         }
         try {
           if (!audioCtx) {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContextClass();
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
             gainNode = audioCtx.createGain();
             gainNode.gain.value = 0;
             gainNode.connect(audioCtx.destination);
-
             osc1 = audioCtx.createOscillator();
             osc2 = audioCtx.createOscillator();
             osc1.type = "sine";
@@ -1363,13 +1490,11 @@
             osc2.start();
           }
           if (audioCtx.state === "suspended") audioCtx.resume();
-          const baseFreq = tracks[currentTrackIdx].freq;
-          osc1.frequency.setTargetAtTime(baseFreq, audioCtx.currentTime, 0.2);
-          osc2.frequency.setTargetAtTime(baseFreq * 1.5, audioCtx.currentTime, 0.2);
-          gainNode.gain.setTargetAtTime(0.025, audioCtx.currentTime, 0.25);
-        } catch (err) {
-          // Tarayıcı ses politikası engellerse sessizce devam et
-        }
+          const f = tracks[currentTrackIdx].freq;
+          osc1.frequency.setTargetAtTime(f, audioCtx.currentTime, 0.2);
+          osc2.frequency.setTargetAtTime(f * 1.5, audioCtx.currentTime, 0.2);
+          gainNode.gain.setTargetAtTime(0.022, audioCtx.currentTime, 0.25);
+        } catch {}
       }
 
       function renderTrack() {
@@ -1382,41 +1507,30 @@
         trackCurrentEl.textContent = formatTime(progressSec);
         trackProgressEl.style.width = `${(progressSec / t.seconds) * 100}%`;
 
-        // Bento kartındaki müzik haplarını senkronize et
         document.querySelectorAll(".genre-pill").forEach((pill) => {
-          const idx = Number(pill.getAttribute("data-track-idx"));
-          if (idx === currentTrackIdx) {
-            pill.classList.add("chip-active");
-          } else {
-            pill.classList.remove("chip-active");
-          }
+          pill.classList.toggle("chip-active", Number(pill.dataset.trackIdx) === currentTrackIdx);
         });
-
         updateAmbientTone();
       }
 
       function setPlayingState(playing) {
         isPlaying = playing;
-        if (isPlaying) {
-          eqVisualizer.classList.add("eq-playing");
-          playIconEl.innerHTML = `<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>`;
-          if (!playerTimer) {
-            playerTimer = setInterval(() => {
-              progressSec++;
-              if (progressSec >= tracks[currentTrackIdx].seconds) {
-                currentTrackIdx = (currentTrackIdx + 1) % tracks.length;
-                progressSec = 0;
-              }
-              renderTrack();
-            }, 1000);
-          }
-        } else {
-          eqVisualizer.classList.remove("eq-playing");
-          playIconEl.innerHTML = `<path d="M8 5v14l11-7z"/>`;
-          if (playerTimer) {
-            clearInterval(playerTimer);
-            playerTimer = null;
-          }
+        eqVisualizer.classList.toggle("eq-playing", isPlaying);
+        playIconEl.innerHTML = isPlaying
+          ? `<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>`
+          : `<path d="M8 5v14l11-7z"/>`;
+        if (isPlaying && !playerTimer) {
+          playerTimer = setInterval(() => {
+            progressSec++;
+            if (progressSec >= tracks[currentTrackIdx].seconds) {
+              currentTrackIdx = (currentTrackIdx + 1) % tracks.length;
+              progressSec = 0;
+            }
+            renderTrack();
+          }, 1000);
+        } else if (!isPlaying && playerTimer) {
+          clearInterval(playerTimer);
+          playerTimer = null;
         }
         updateAmbientTone();
       }
@@ -1432,33 +1546,38 @@
         progressSec = 0;
         renderTrack();
       });
-
+      trackSeekBar.addEventListener("click", (e) => {
+        const rect = trackSeekBar.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        progressSec = Math.floor(ratio * tracks[currentTrackIdx].seconds);
+        renderTrack();
+      });
       ambientBtn.addEventListener("click", () => {
         ambientEnabled = !ambientEnabled;
-        audioStatusEl.textContent = ambientEnabled ? "Ortam Sesi" : "Sessiz";
+        audioStatusEl.textContent = ambientEnabled ? "Açık" : "Sessiz";
         ambientBtn.style.color = ambientEnabled ? "var(--accent)" : "var(--text-muted)";
-        ambientBtn.style.borderColor = ambientEnabled ? "var(--border-strong)" : "var(--border-hairline)";
+        ambientBtn.style.borderColor = ambientEnabled ? "var(--border-hover)" : "var(--border-hairline)";
         if (ambientEnabled && !isPlaying) setPlayingState(true);
         updateAmbientTone();
       });
-
       document.querySelectorAll(".genre-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
-          currentTrackIdx = Number(pill.getAttribute("data-track-idx"));
+          currentTrackIdx = Number(pill.dataset.trackIdx);
           progressSec = 0;
           renderTrack();
           if (!isPlaying) setPlayingState(true);
         });
       });
-
       renderTrack();
 
       /* ----------------------------------------------------------------------
-         6. ETKİLEŞİMLİ LİNUX / ROTA MİNİ-TERMİNALİ
+         6. ETKİLEŞİMLİ TERMİNAL (GEÇMİŞ & TAB TAMAMLAMA)
          ---------------------------------------------------------------------- */
       const termOutput = document.getElementById("terminal-output");
       const termForm = document.getElementById("terminal-form");
       const termInput = document.getElementById("terminal-input");
+      const cmdHistory = [];
+      let historyIdx = -1;
 
       function appendTerminalHTML(html) {
         const div = document.createElement("div");
@@ -1471,67 +1590,61 @@
         appendTerminalHTML(`
           <div class="text-ember-400 font-semibold">   ____  ____  _________ </div>
           <div class="text-ember-400 font-semibold">  / __ \\/ __ \\/_  __/   |   <span class="text-slate-100">taha@rota</span></div>
-          <div class="text-ember-500 font-semibold"> / /_/ / / / / / / / /| |   <span class="text-slate-500">-----------------</span></div>
+          <div class="text-ember-500 font-semibold"> / /_/ / / / / / / / /| |   <span class="text-slate-600">-----------------</span></div>
           <div class="text-ember-500 font-semibold">/ _, _/ /_/ / / / / ___ |   <span class="text-emerald-400">OS:</span> ROTA Linux x86_64</div>
           <div class="text-ember-600 font-semibold">/_/ |_|\\____/ /_/ /_/  |_|  <span class="text-emerald-400">Odak:</span> Siber Güvenlik & Sistemler</div>
-          <div class="text-slate-400 mt-1">Hoş geldin! Kullanılabilir komutları görmek için <span class="text-amber-400">help</span> yaz veya aşağıdaki butonlara tıkla.</div>
+          <div class="text-slate-400 mt-1">Komutları görmek için <span class="text-amber-400">help</span> yaz veya <span class="text-amber-400">Ctrl+K</span> ile hızlı erişimi aç.</div>
         `);
       }
 
       const terminalCommands = {
         help: () => `
           <div class="text-amber-400 font-semibold mb-1">Kullanılabilir Komutlar:</div>
-          <div><span class="text-emerald-400">whoami</span>    — Taha hakkında kısa özet</div>
+          <div><span class="text-emerald-400">whoami</span>    — Taha hakkında özet</div>
           <div><span class="text-emerald-400">skills</span>    — Teknik odak ve yetkinlikler</div>
-          <div><span class="text-emerald-400">interests</span> — İlgi alanları (Siber Güvenlik, Oyun, Müzik)</div>
           <div><span class="text-emerald-400">projects</span>  — Öne çıkan çalışmalar</div>
+          <div><span class="text-emerald-400">contact</span>   — E-posta ve bağlantı bilgileri</div>
           <div><span class="text-emerald-400">rota</span>      — ROTA topluluğu hakkında</div>
-          <div><span class="text-emerald-400">theme</span>     — Site temasını (Koyu/Açık) değiştirir</div>
+          <div><span class="text-emerald-400">date</span>      — Güncel sistem tarihi</div>
+          <div><span class="text-emerald-400">theme</span>     — Temayı (Koyu/Açık) değiştirir</div>
           <div><span class="text-emerald-400">clear</span>     — Terminali temizler</div>
         `,
-        whoami: () => `
-          <span class="text-ember-400 font-semibold">Taha</span> — ROTA topluluğunda teknolojiyi keşfetmeyi, sistemlerin nasıl çalıştığını çözmeyi ve dijital savunma mekanizmalarını incelemeyi seven bir üretici.
-        `,
+        whoami: () => `<span class="text-ember-400 font-semibold">Taha</span> — ROTA topluluğunda sistem mimarisi, ağ güvenliği ve dijital savunma üzerine üreten teknoloji meraklısı.`,
         skills: () => `
           <div class="text-emerald-400">[+] Ağ & Protokol Analizi (TCP/IP, Wireshark)</div>
           <div class="text-emerald-400">[+] Web Güvenliği Temelleri (OWASP Top 10, HTTP)</div>
-          <div class="text-emerald-400">[+] Linux & Bash Komut Satırı</div>
-          <div class="text-emerald-400">[+] Python Betik & Otomasyon Temelleri</div>
-        `,
-        interests: () => `
-          <div>• <span class="text-ember-400">Siber Güvenlik:</span> Sistem açıkları, ağ savunması, CTF</div>
-          <div>• <span class="text-ember-400">Oyun:</span> Taktiksel FPS, strateji ve derin hikâyeli RPG'ler</div>
-          <div>• <span class="text-ember-400">Müzik:</span> Kod yazarken Synthwave & Lo-Fi ritimleri</div>
+          <div class="text-emerald-400">[+] Linux Sistem Yönetimi & Bash</div>
+          <div class="text-emerald-400">[+] Python Betik & Otomasyon</div>
         `,
         projects: () => `
           <div>1. <span class="text-amber-300">Ağ Trafiği Gözlem Notları</span> (Wireshark, Python)</div>
           <div>2. <span class="text-amber-300">ROTA Başlangıç & CTF Rehberi</span> (Linux, Dokümantasyon)</div>
           <div>3. <span class="text-amber-300">Minimalist Odak & Ritim Paneli</span> (HTML/CSS/JS)</div>
         `,
-        rota: () => `
-          <span class="text-ember-400 font-semibold">ROTA</span> — Birlikte öğrenen, araştıran ve teknoloji üreten meraklı zihinlerin buluşma noktası.
+        contact: () => `
+          <div><span class="text-emerald-400">E-posta:</span> ${USER_EMAIL}</div>
+          <div class="text-slate-400 text-xs mt-0.5">Kopyalamak için iletişim bölümünü veya Ctrl+K menüsünü kullanabilirsin.</div>
         `,
+        rota: () => `<span class="text-ember-400 font-semibold">ROTA</span> — Birlikte öğrenen, araştıran ve teknoloji üreten meraklı zihinlerin buluşma noktası.`,
+        date: () => `<span class="text-slate-300">${new Date().toLocaleString("tr-TR")}</span>`,
         theme: () => {
           toggleTheme();
-          const active = htmlEl.getAttribute("data-theme") === "dark" ? "Koyu Tema (Obsidian)" : "Açık Tema (Alabaster)";
-          return `<span class="text-emerald-400">✓ Tema değiştirildi:</span> ${active}`;
+          const active = htmlEl.getAttribute("data-theme") === "dark" ? "Koyu Tema" : "Açık Tema";
+          return `<span class="text-emerald-400">✓ Tema güncellendi:</span> ${active}`;
         }
       };
 
       function runCommand(rawCmd) {
         const cmd = rawCmd.trim().toLowerCase();
         if (!cmd) return;
+        cmdHistory.unshift(cmd);
+        historyIdx = -1;
 
         appendTerminalHTML(`<span class="text-ember-400">taha@rota:~$</span> <span class="text-slate-100">${cmd}</span>`);
-
-        if (cmd === "clear") {
-          termOutput.innerHTML = "";
-          printNeofetch();
-          return;
-        }
+        if (cmd === "clear") { termOutput.innerHTML = ""; printNeofetch(); return; }
 
         if (terminalCommands[cmd]) {
-          appendTerminalHTML(`<div class="pl-3 border-l-2 border-slate-700 text-slate-300">${terminalCommands[cmd]()}</div>`);
+          appendTerminalHTML(`<div class="pl-3 border-l-2 border-slate-700/80 text-slate-300">${terminalCommands[cmd]()}</div>`);
         } else {
           appendTerminalHTML(`<div class="text-rose-400">Komut bulunamadı: '${cmd}'. Yardım için 'help' yazın.</div>`);
         }
@@ -1543,52 +1656,60 @@
         termInput.value = "";
       });
 
+      termInput.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (historyIdx < cmdHistory.length - 1) termInput.value = cmdHistory[++historyIdx];
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (historyIdx > 0) termInput.value = cmdHistory[--historyIdx];
+          else { historyIdx = -1; termInput.value = ""; }
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+          const val = termInput.value.trim().toLowerCase();
+          if (!val) return;
+          const allCmds = [...Object.keys(terminalCommands), "clear"];
+          const match = allCmds.find((c) => c.startsWith(val));
+          if (match) termInput.value = match;
+        }
+      });
+
       document.querySelectorAll(".term-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
-          runCommand(chip.getAttribute("data-cmd"));
+          runCommand(chip.dataset.cmd);
           termInput.focus();
         });
       });
 
       document.getElementById("cta-terminal").addEventListener("click", () => {
         document.getElementById("terminal").scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => termInput.focus(), 500);
+        setTimeout(() => termInput.focus(), 450);
       });
 
       printNeofetch();
 
       /* ----------------------------------------------------------------------
-         7. CANLI PAROLA DAYANIKLILIK & ENTROPİ ANALİZÖRÜ
+         7. PAROLA ENTROPİ ANALİZÖRÜ
          ---------------------------------------------------------------------- */
       const pwdInput = document.getElementById("pwd-input");
-      const pwdToggleVis = document.getElementById("pwd-toggle-vis");
-      const pwdGenerateBtn = document.getElementById("pwd-generate-btn");
       const pwdStrengthLabel = document.getElementById("pwd-strength-label");
-      const pwdStrengthBar = document.getElementById("pwd-strength-bar");
+      const pwdSegments = document.querySelectorAll("#pwd-segments > div");
       const pwdEntropyEl = document.getElementById("pwd-entropy");
-      const pwdCrackTimeEl = document.getElementById("pwd-crack-time");
+      const pwdOfflineEl = document.getElementById("pwd-crack-offline");
+      const pwdOnlineEl = document.getElementById("pwd-crack-online");
 
       const commonPatterns = ["123456", "password", "qwerty", "admin", "taha", "rota", "12345678", "abc123", "parola", "sifre"];
 
       function setCheckItem(id, passed) {
         const el = document.getElementById(id);
         const dot = el.querySelector(".chk-dot");
-        if (passed) {
-          el.style.color = "#10B981";
-          dot.textContent = "✓";
-          dot.style.borderColor = "#10B981";
-        } else {
-          el.style.color = "var(--text-muted)";
-          dot.textContent = "○";
-          dot.style.borderColor = "var(--border-hairline)";
-        }
+        el.style.color = passed ? "#10B981" : "var(--text-muted)";
+        dot.textContent = passed ? "✓" : "○";
+        dot.style.borderColor = passed ? "#10B981" : "var(--border-hairline)";
       }
 
-      function estimateCrackTimeTR(entropyBits) {
-        if (entropyBits <= 0) return "—";
-        // Saniyede 10^10 çevrimdışı deneme varsayımı (güçlü GPU kümesi)
-        const seconds = Math.pow(2, entropyBits) / 1e10;
-        if (seconds < 1) return "Anında (< 1 sn)";
+      function formatDurationTR(seconds) {
+        if (seconds < 1) return "< 1 saniye";
         if (seconds < 60) return `${Math.round(seconds)} saniye`;
         if (seconds < 3600) return `${Math.round(seconds / 60)} dakika`;
         if (seconds < 86400) return `${Math.round(seconds / 3600)} saat`;
@@ -1597,16 +1718,17 @@
         if (years < 1000) return `${Math.round(years)} yıl`;
         if (years < 1e6) return `${Math.round(years / 1000)} bin yıl`;
         if (years < 1e9) return `${Math.round(years / 1e6)} milyon yıl`;
-        return "Yüzyıllar / Milyarlarca yıl";
+        return "Milyarlarca yıl";
       }
 
       function analyzePassword(pwd) {
         if (!pwd) {
           pwdEntropyEl.textContent = "0 bit";
-          pwdCrackTimeEl.textContent = "—";
+          pwdOfflineEl.textContent = "—";
+          pwdOnlineEl.textContent = "—";
           pwdStrengthLabel.textContent = "Bekleniyor";
           pwdStrengthLabel.style.color = "var(--text-muted)";
-          pwdStrengthBar.style.width = "0%";
+          pwdSegments.forEach((s) => (s.style.backgroundColor = "var(--border-hairline)"));
           ["chk-len", "chk-case", "chk-num", "chk-sym", "chk-common"].forEach((id) => setCheckItem(id, false));
           return;
         }
@@ -1616,21 +1738,21 @@
         const hasNum = /[0-9]/.test(pwd);
         const hasSym = /[^A-Za-z0-9]/.test(pwd);
         const hasLen = pwd.length >= 12;
-        const lowerPwd = pwd.toLowerCase();
-        const noCommon = !commonPatterns.some((p) => lowerPwd.includes(p));
+        const noCommon = !commonPatterns.some((p) => pwd.toLowerCase().includes(p));
 
-        let poolSize = 0;
-        if (hasLower) poolSize += 26;
-        if (hasUpper) poolSize += 26;
-        if (hasNum) poolSize += 10;
-        if (hasSym) poolSize += 32;
-        if (poolSize === 0) poolSize = 1;
+        let pool = 0;
+        if (hasLower) pool += 26;
+        if (hasUpper) pool += 26;
+        if (hasNum) pool += 10;
+        if (hasSym) pool += 32;
+        if (pool === 0) pool = 1;
 
-        let entropy = Math.round(pwd.length * Math.log2(poolSize));
+        let entropy = Math.round(pwd.length * Math.log2(pool));
         if (!noCommon) entropy = Math.max(8, Math.round(entropy * 0.45));
 
         pwdEntropyEl.textContent = `${entropy} bit`;
-        pwdCrackTimeEl.textContent = estimateCrackTimeTR(entropy);
+        pwdOfflineEl.textContent = formatDurationTR(Math.pow(2, entropy) / 1e10);
+        pwdOnlineEl.textContent = formatDurationTR(Math.pow(2, entropy) / 100);
 
         setCheckItem("chk-len", hasLen);
         setCheckItem("chk-case", hasLower && hasUpper);
@@ -1638,50 +1760,38 @@
         setCheckItem("chk-sym", hasSym);
         setCheckItem("chk-common", noCommon);
 
-        if (entropy < 40) {
-          pwdStrengthLabel.textContent = "Zayıf";
-          pwdStrengthLabel.style.color = "#F43F5E";
-          pwdStrengthBar.style.width = "25%";
-          pwdStrengthBar.style.backgroundColor = "#F43F5E";
-        } else if (entropy < 60) {
-          pwdStrengthLabel.textContent = "Orta";
-          pwdStrengthLabel.style.color = "#F59E0B";
-          pwdStrengthBar.style.width = "52%";
-          pwdStrengthBar.style.backgroundColor = "#F59E0B";
-        } else if (entropy < 80) {
-          pwdStrengthLabel.textContent = "Güçlü";
-          pwdStrengthLabel.style.color = "#E86A24";
-          pwdStrengthBar.style.width = "78%";
-          pwdStrengthBar.style.backgroundColor = "#E86A24";
-        } else {
-          pwdStrengthLabel.textContent = "Çok Güçlü";
-          pwdStrengthLabel.style.color = "#10B981";
-          pwdStrengthBar.style.width = "100%";
-          pwdStrengthBar.style.backgroundColor = "#10B981";
-        }
+        let level = 1, color = "#F43F5E", label = "Zayıf";
+        if (entropy >= 80) { level = 4; color = "#10B981"; label = "Çok Güçlü"; }
+        else if (entropy >= 60) { level = 3; color = "#F97316"; label = "Güçlü"; }
+        else if (entropy >= 40) { level = 2; color = "#F59E0B"; label = "Orta"; }
+
+        pwdStrengthLabel.textContent = label;
+        pwdStrengthLabel.style.color = color;
+        pwdSegments.forEach((seg, idx) => {
+          seg.style.backgroundColor = idx < level ? color : "var(--border-hairline)";
+        });
       }
 
       pwdInput.addEventListener("input", (e) => analyzePassword(e.target.value));
-
-      pwdToggleVis.addEventListener("click", () => {
+      document.getElementById("pwd-toggle-vis").addEventListener("click", () => {
         pwdInput.type = pwdInput.type === "password" ? "text" : "password";
       });
-
-      pwdGenerateBtn.addEventListener("click", () => {
+      document.getElementById("pwd-copy-btn").addEventListener("click", () => {
+        if (!pwdInput.value) { showToast("Kopyalanacak parola yok"); return; }
+        copyText(pwdInput.value, "Parola panoya kopyalandı");
+      });
+      document.getElementById("pwd-generate-btn").addEventListener("click", () => {
         const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*_-+=";
-        const arr = new Uint32Array(16);
+        const arr = new Uint32Array(18);
         window.crypto.getRandomValues(arr);
-        let generated = "";
-        for (let i = 0; i < arr.length; i++) {
-          generated += chars[arr[i] % chars.length];
-        }
+        const generated = Array.from(arr, (n) => chars[n % chars.length]).join("");
         pwdInput.type = "text";
         pwdInput.value = generated;
         analyzePassword(generated);
       });
 
       /* ----------------------------------------------------------------------
-         8. PROJE FİLTRELEME VE DETAY MODALI
+         8. PROJE FİLTRELEME & MODAL
          ---------------------------------------------------------------------- */
       const projectDetails = [
         {
@@ -1723,17 +1833,14 @@
         btn.addEventListener("click", () => {
           document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("chip-active"));
           btn.classList.add("chip-active");
-          const filter = btn.getAttribute("data-filter");
+          const filter = btn.dataset.filter;
           document.querySelectorAll(".project-card").forEach((card) => {
-            const cat = card.getAttribute("data-category");
-            card.style.display = filter === "all" || filter === cat ? "flex" : "none";
+            card.style.display = filter === "all" || filter === card.dataset.category ? "flex" : "none";
           });
         });
       });
 
       const modal = document.getElementById("project-modal");
-      const modalCloseBtn = document.getElementById("modal-close-btn");
-
       function openProjectModal(idx) {
         const p = projectDetails[idx];
         document.getElementById("modal-category").textContent = p.category;
@@ -1746,51 +1853,94 @@
         modal.classList.remove("hidden");
         modal.classList.add("flex");
       }
-
       function closeProjectModal() {
         modal.classList.add("hidden");
         modal.classList.remove("flex");
       }
 
-      document.querySelectorAll(".project-card").forEach((card) => {
-        card.addEventListener("click", () => openProjectModal(Number(card.getAttribute("data-project-id"))));
+      document.querySelectorAll(".project-card").forEach((c) => {
+        c.addEventListener("click", () => openProjectModal(Number(c.dataset.projectId)));
       });
-      modalCloseBtn.addEventListener("click", closeProjectModal);
+      document.getElementById("modal-close-btn").addEventListener("click", closeProjectModal);
       modal.addEventListener("click", (e) => { if (e.target === modal) closeProjectModal(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProjectModal(); });
 
       /* ----------------------------------------------------------------------
-         9. TOAST BİLDİRİMİ, E-POSTA KOPYALAMA VE İLETİŞİM FORMU
+         9. KOMUT PALETİ (CTRL + K / ⌘K)
          ---------------------------------------------------------------------- */
-      const toastEl = document.getElementById("toast");
-      const toastMsgEl = document.getElementById("toast-msg");
-      let toastTimer = null;
+      const cmdPalette = document.getElementById("cmd-palette");
+      const cmdSearch = document.getElementById("cmd-search");
+      const cmdList = document.getElementById("cmd-list");
 
-      function showToast(msg) {
-        toastMsgEl.textContent = msg;
-        toastEl.classList.remove("opacity-0", "translate-y-3");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.add("opacity-0", "translate-y-3");
-        }, 2600);
+      const paletteActions = [
+        { label: "Hakkımda bölümüne git", tag: "Bölüm", run: () => location.hash = "#hakkimda" },
+        { label: "İlgi Alanları & Uzmanlık", tag: "Bölüm", run: () => location.hash = "#ilgi-alanlari" },
+        { label: "Etkileşimli Terminali aç", tag: "Araç", run: () => { document.getElementById("terminal").scrollIntoView({ behavior: "smooth" }); setTimeout(() => termInput.focus(), 350); } },
+        { label: "Güvenlik Laboratuvarı & Parola Analizörü", tag: "Araç", run: () => location.hash = "#guvenlik-lab" },
+        { label: "ROTA Yol Haritası", tag: "Bölüm", run: () => location.hash = "#yol-haritasi" },
+        { label: "İletişim bölümüne git", tag: "Bölüm", run: () => location.hash = "#iletisim" },
+        { label: `E-posta adresini kopyala (${USER_EMAIL})`, tag: "Eylem", run: () => copyText(USER_EMAIL, `Kopyalandı: ${USER_EMAIL}`) },
+        { label: "Koyu / Açık Temayı Değiştir", tag: "Eylem", run: toggleTheme }
+      ];
+
+      function renderPalette(query = "") {
+        const q = query.trim().toLowerCase();
+        const filtered = paletteActions.filter((a) => a.label.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q));
+        cmdList.innerHTML = filtered.length
+          ? filtered.map((a, idx) => `
+              <button type="button" data-idx="${idx}"
+                      class="cmd-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-colors hover:bg-ember-500/10 cursor-pointer"
+                      style="color: var(--text-primary);">
+                <span>${a.label}</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-md" style="background-color: var(--input-bg); color: var(--text-muted);">${a.tag}</span>
+              </button>
+            `).join("")
+          : `<div class="px-3.5 py-6 text-center text-xs font-mono" style="color: var(--text-muted);">Sonuç bulunamadı.</div>`;
+
+        cmdList.querySelectorAll(".cmd-item").forEach((btn, i) => {
+          btn.addEventListener("click", () => {
+            closePalette();
+            filtered[i].run();
+          });
+        });
       }
 
-     document.getElementById("copy-email-btn").addEventListener("click", () => {
-        const tempInput = document.createElement("input");
-        tempInput.value = "muhammettahaarslan@gmail.com";
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand("copy");
-          showToast("E-posta adresi kopyalandı: muhammettahaarslan@gmail.com");
-        } catch (err) {
-          showToast("E-posta: muhammettahaarslan@gmail.com");
+      function openPalette() {
+        cmdPalette.classList.remove("hidden");
+        cmdPalette.classList.add("flex");
+        cmdSearch.value = "";
+        renderPalette();
+        setTimeout(() => cmdSearch.focus(), 20);
+      }
+      function closePalette() {
+        cmdPalette.classList.add("hidden");
+        cmdPalette.classList.remove("flex");
+      }
+
+      document.getElementById("cmd-palette-trigger").addEventListener("click", openPalette);
+      document.getElementById("footer-cmd-btn").addEventListener("click", openPalette);
+      cmdSearch.addEventListener("input", (e) => renderPalette(e.target.value));
+      cmdPalette.addEventListener("click", (e) => { if (e.target === cmdPalette) closePalette(); });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          cmdPalette.classList.contains("hidden") ? openPalette() : closePalette();
+        } else if (e.key === "Escape") {
+          closePalette();
+          closeProjectModal();
         }
-        document.body.removeChild(tempInput);
+      });
+
+      /* ----------------------------------------------------------------------
+         10. İLETİŞİM & E-POSTA KOPYALAMA
+         ---------------------------------------------------------------------- */
+      document.getElementById("copy-email-btn").addEventListener("click", () => {
+        copyText(USER_EMAIL, `E-posta kopyalandı: ${USER_EMAIL}`);
       });
 
       const contactForm = document.getElementById("contact-form");
       const formFeedback = document.getElementById("form-feedback");
+      const submitBtn = document.getElementById("submit-btn");
 
       contactForm.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1805,10 +1955,16 @@
           return;
         }
 
-        formFeedback.textContent = `Teşekkürler ${name}! Mesajın başarıyla alındı, en kısa sürede dönüş yapacağım.`;
-        formFeedback.className = "text-xs font-medium px-4 py-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-500";
-        contactForm.reset();
-        showToast("Mesajın gönderildi!");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Gönderiliyor...";
+        setTimeout(() => {
+          formFeedback.textContent = `Teşekkürler ${name}! Mesajın kaydedildi, en kısa sürede dönüş yapacağım.`;
+          formFeedback.className = "text-xs font-medium px-4 py-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-500";
+          contactForm.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Mesaj Gönder";
+          showToast("Mesajın gönderildi");
+        }, 450);
       });
     });
   </script>
